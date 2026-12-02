@@ -1,7 +1,8 @@
 import { jsx, Fragment, jsxs } from "react/jsx-runtime";
-import { useRef, useState, useLayoutEffect, createElement, Suspense, Component, useEffect } from "react";
+import { useRef, useState, useLayoutEffect, createElement, Suspense, Component, useMemo, useEffect } from "react";
 import config from "@plone/registry";
 import { getI18n } from "react-i18next";
+import { Modal, Dialog, Heading, Button, SearchField, GridList, GridListItem } from "@plone/quanta";
 import { getStyleFieldDefinitionsFromRegistry } from "@plone/helpers";
 const COMPOSITE_BLOCK_TYPE = "plone-collective.compositeblock";
 const PLONE_BLOCK = "ploneBlock";
@@ -50,11 +51,11 @@ const sectionClass = (data) => {
   const modifier = classModifier(data.template?.id);
   return modifier ? `compositeblock compositeblock-${modifier}` : "compositeblock";
 };
-const compositeblock$1 = { "title": "Block aus Vorlage", "bar": { "template": "Vorlage: {{title}}" }, "field": { "text": "Text", "width": "Blockbreite", "theme": "Theme" }, "fieldset": { "section": "Abschnitt", "child": "{{title}} {{number}}" }, "note": { "unknown_block": "Der Blocktyp {{type}} ist in diesem Editor nicht verfügbar." }, "picker": { "title": "Vorlage für diesen Block wählen", "loading": "Vorlagen werden geladen …", "failed": "Die Vorlagen konnten nicht geladen werden. Laden Sie die Seite neu, um es erneut zu versuchen.", "none": "Es gibt noch keine Kompositblock-Vorlagen.", "folder": "Eine in Blockvorlagen anlegen", "empty": "Diese Vorlage enthält noch keine Blöcke." }, "reset": { "button": "Auf Vorlage zurücksetzen", "confirm": "Diesen Abschnitt durch die aktuelle Fassung seiner Vorlage ersetzen? Ihre Änderungen darin gehen verloren.", "failed": "Die Vorlage gibt es nicht mehr, oder sie konnte nicht geladen werden.", "yes": "Zurücksetzen", "no": "Abbrechen" } };
+const compositeblock$1 = { "title": "Block aus Vorlage", "bar": { "template": "Vorlage: {{title}}" }, "field": { "text": "Text", "width": "Blockbreite", "theme": "Theme" }, "fieldset": { "section": "Abschnitt", "child": "{{title}} {{number}}" }, "note": { "unknown_block": "Der Blocktyp {{type}} ist in diesem Editor nicht verfügbar." }, "picker": { "title": "Vorlage wählen", "loading": "Vorlagen werden geladen …", "failed": "Die Vorlagen konnten nicht geladen werden. Laden Sie die Seite neu, um es erneut zu versuchen.", "none": "Es gibt noch keine Kompositblock-Vorlagen.", "folder": "Eine in Blockvorlagen anlegen", "empty": "Diese Vorlage enthält noch keine Blöcke.", "choose": "Vorlage wählen", "search": "Vorlagen durchsuchen", "close": "Schließen", "nomatch": "Keine Vorlage passt zu „{{query}}“." }, "reset": { "button": "Auf Vorlage zurücksetzen", "confirm": "Diesen Abschnitt durch die aktuelle Fassung seiner Vorlage ersetzen? Ihre Änderungen darin gehen verloren.", "failed": "Die Vorlage gibt es nicht mehr, oder sie konnte nicht geladen werden.", "yes": "Zurücksetzen", "no": "Abbrechen" } };
 const de = {
   compositeblock: compositeblock$1
 };
-const compositeblock = { "title": "Block from template", "bar": { "template": "Template: {{title}}" }, "field": { "text": "Text", "width": "Block width", "theme": "Theme" }, "fieldset": { "section": "Section", "child": "{{title}} {{number}}" }, "note": { "unknown_block": "The block type {{type}} is not available in this editor." }, "picker": { "title": "Choose a template for this block", "loading": "Loading the templates …", "failed": "The templates could not be loaded. Reload the page to try again.", "none": "There are no Composite Block Templates yet.", "folder": "Add one in Block Templates", "empty": "This template has no blocks yet." }, "reset": { "button": "Reset to template", "confirm": "Replace this section with the current version of its template? Your changes in it are lost.", "failed": "The template is gone or could not be loaded.", "yes": "Reset", "no": "Cancel" } };
+const compositeblock = { "title": "Block from template", "bar": { "template": "Template: {{title}}" }, "field": { "text": "Text", "width": "Block width", "theme": "Theme" }, "fieldset": { "section": "Section", "child": "{{title}} {{number}}" }, "note": { "unknown_block": "The block type {{type}} is not available in this editor." }, "picker": { "title": "Choose a template", "loading": "Loading the templates …", "failed": "The templates could not be loaded. Reload the page to try again.", "none": "There are no Composite Block Templates yet.", "folder": "Add one in Block Templates", "empty": "This template has no blocks yet.", "choose": "Choose template", "search": "Search templates", "close": "Close", "nomatch": "No template matches “{{query}}”." }, "reset": { "button": "Reset to template", "confirm": "Replace this section with the current version of its template? Your changes in it are lost.", "failed": "The template is gone or could not be loaded.", "yes": "Reset", "no": "Cancel" } };
 const en = {
   compositeblock
 };
@@ -195,6 +196,29 @@ function Nodes({ nodes, path, onChangeNode, labels }) {
     node.id ?? index
   )) });
 }
+function CompositeBlockIcon(props) {
+  return /* @__PURE__ */ jsxs(
+    "svg",
+    {
+      viewBox: "0 0 24 24",
+      fill: "none",
+      stroke: "currentColor",
+      strokeWidth: "1.5",
+      strokeLinecap: "round",
+      strokeLinejoin: "round",
+      "aria-hidden": "true",
+      focusable: "false",
+      ...props,
+      children: [
+        /* @__PURE__ */ jsx("rect", { x: "3", y: "3", width: "18", height: "18", rx: "2", strokeDasharray: "2 2" }),
+        /* @__PURE__ */ jsx("path", { d: "M7 7.5h10" }),
+        /* @__PURE__ */ jsx("rect", { x: "7", y: "10.5", width: "10", height: "3", rx: "0.5" }),
+        /* @__PURE__ */ jsx("rect", { x: "7", y: "15.5", width: "4.5", height: "2.5", rx: "0.5" }),
+        /* @__PURE__ */ jsx("rect", { x: "12.5", y: "15.5", width: "4.5", height: "2.5", rx: "0.5" })
+      ]
+    }
+  );
+}
 const TEMPLATES_SERVICE = "@composite-block-templates";
 const siteUrl = () => String(config.settings?.apiPath ?? "").replace(/\/+$/, "");
 async function fetchTemplates(fetchImpl = (input, init) => fetch(input, init)) {
@@ -206,8 +230,12 @@ async function fetchTemplates(fetchImpl = (input, init) => fetch(input, init)) {
   const body = await response.json();
   return Array.isArray(body?.items) ? body.items : [];
 }
-const stop$1 = (event) => event.stopPropagation();
-function TemplatePicker({ onPick }) {
+const isEmpty = (template) => !template.value?.length;
+function matches(template, query) {
+  const words = query.trim().toLowerCase();
+  return !words || `${template.title} ${template.description ?? ""}`.toLowerCase().includes(words);
+}
+function useTemplates() {
   const [loaded, setLoaded] = useState({ state: "loading" });
   useEffect(() => {
     let current = true;
@@ -216,31 +244,79 @@ function TemplatePicker({ onPick }) {
       current = false;
     };
   }, []);
-  return /* @__PURE__ */ jsxs("div", { className: "compositeblock-picker", contentEditable: false, onKeyDown: stop$1, children: [
-    /* @__PURE__ */ jsx("p", { className: "compositeblock-picker-title", children: translate("compositeblock.picker.title") }),
+  return loaded;
+}
+function TemplateCard({ template }) {
+  return /* @__PURE__ */ jsxs("div", { className: "compositeblock-card", children: [
+    /* @__PURE__ */ jsx("div", { className: "compositeblock-card-image", children: template.image ? /* @__PURE__ */ jsx("img", { src: template.image, alt: "", loading: "lazy" }) : /* @__PURE__ */ jsx(CompositeBlockIcon, {}) }),
+    /* @__PURE__ */ jsx("span", { className: "compositeblock-card-title", children: template.title }),
+    /* @__PURE__ */ jsx("span", { className: "compositeblock-card-description", children: isEmpty(template) ? translate("compositeblock.picker.empty") : template.description })
+  ] });
+}
+function Chooser({ onClose, onPick }) {
+  const loaded = useTemplates();
+  const [query, setQuery] = useState("");
+  const templates = loaded.state === "loaded" ? loaded.templates : [];
+  const shown = useMemo(() => templates.filter((template) => matches(template, query)), [templates, query]);
+  const pick = (uid) => {
+    const template = templates.find((item) => item.UID === uid);
+    if (!template) return;
+    onClose();
+    onPick(template);
+  };
+  return /* @__PURE__ */ jsxs(Fragment, { children: [
+    /* @__PURE__ */ jsxs("header", { className: "compositeblock-dialog-header", children: [
+      /* @__PURE__ */ jsx(Heading, { slot: "title", className: "compositeblock-dialog-title", children: translate("compositeblock.picker.title") }),
+      /* @__PURE__ */ jsx(Button, { "aria-label": translate("compositeblock.picker.close"), onPress: onClose, children: "×" })
+    ] }),
+    /* @__PURE__ */ jsx(
+      SearchField,
+      {
+        "aria-label": translate("compositeblock.picker.search"),
+        placeholder: translate("compositeblock.picker.search"),
+        value: query,
+        onChange: setQuery,
+        autoFocus: true
+      }
+    ),
     loaded.state === "loading" && /* @__PURE__ */ jsx("p", { className: "compositeblock-notice", children: translate("compositeblock.picker.loading") }),
     loaded.state === "failed" && /* @__PURE__ */ jsx("p", { className: "compositeblock-notice", children: translate("compositeblock.picker.failed") }),
-    loaded.state === "loaded" && loaded.templates.length === 0 && /* @__PURE__ */ jsxs("p", { className: "compositeblock-notice", children: [
+    loaded.state === "loaded" && templates.length === 0 && /* @__PURE__ */ jsxs("p", { className: "compositeblock-notice", children: [
       translate("compositeblock.picker.none"),
       " ",
       /* @__PURE__ */ jsx("a", { href: `${siteUrl()}/block-templates`, target: "_blank", rel: "noreferrer", children: translate("compositeblock.picker.folder") })
     ] }),
-    loaded.state === "loaded" && loaded.templates.length > 0 && /* @__PURE__ */ jsx("ul", { className: "compositeblock-picker-list", children: loaded.templates.map((template) => {
-      const empty = !template.value?.length;
-      return /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs(
-        "button",
-        {
-          type: "button",
-          className: "compositeblock-picker-item",
-          disabled: empty,
-          onClick: () => onPick(template),
-          children: [
-            /* @__PURE__ */ jsx("span", { className: "compositeblock-picker-item-title", children: template.title }),
-            /* @__PURE__ */ jsx("span", { className: "compositeblock-picker-item-description", children: empty ? translate("compositeblock.picker.empty") : template.description })
-          ]
-        }
-      ) }, template.UID);
-    }) })
+    templates.length > 0 && /* @__PURE__ */ jsx(
+      GridList,
+      {
+        "aria-label": translate("compositeblock.picker.title"),
+        layout: "grid",
+        className: "compositeblock-dialog-grid",
+        items: shown,
+        disabledKeys: templates.filter(isEmpty).map((template) => template.UID),
+        onAction: pick,
+        renderEmptyState: () => /* @__PURE__ */ jsx("p", { className: "compositeblock-notice", children: translate("compositeblock.picker.nomatch", { query }) }),
+        children: (template) => /* @__PURE__ */ jsx(GridListItem, { id: template.UID, textValue: template.title, className: "compositeblock-dialog-item", children: /* @__PURE__ */ jsx(TemplateCard, { template }) })
+      }
+    )
+  ] });
+}
+function TemplateDialog({ isOpen, onOpenChange, onPick }) {
+  return /* @__PURE__ */ jsx(Modal, { isDismissable: true, isOpen, onOpenChange, className: "compositeblock-dialog-modal", children: /* @__PURE__ */ jsx(Dialog, { className: "compositeblock-dialog", children: /* @__PURE__ */ jsx(Chooser, { onClose: () => onOpenChange(false), onPick }) }) });
+}
+const stop$1 = (event) => event.stopPropagation();
+function TemplatePicker({ selected, onPick }) {
+  const [isOpen, setOpen] = useState(Boolean(selected));
+  const [wasSelected, setWasSelected] = useState(Boolean(selected));
+  if (Boolean(selected) !== wasSelected) {
+    setWasSelected(Boolean(selected));
+    if (selected) setOpen(true);
+  }
+  return /* @__PURE__ */ jsxs("div", { className: "compositeblock-picker", contentEditable: false, onKeyDown: stop$1, children: [
+    /* @__PURE__ */ jsx(CompositeBlockIcon, { className: "compositeblock-picker-icon" }),
+    /* @__PURE__ */ jsx("span", { className: "compositeblock-picker-label", children: translate("compositeblock.title") }),
+    /* @__PURE__ */ jsx("button", { type: "button", className: "compositeblock-picker-choose", onClick: () => setOpen(true), children: translate("compositeblock.picker.choose") }),
+    /* @__PURE__ */ jsx(TemplateDialog, { isOpen, onOpenChange: setOpen, onPick })
   ] });
 }
 const stop = (event) => event.stopPropagation();
@@ -271,7 +347,7 @@ function ResetBar({ data, onReset }) {
 function CompositeBlockEdit({ block = "", data = {}, selected, onChangeBlock }) {
   const change = (next) => onChangeBlock?.(block, next);
   if (!data.template) {
-    return /* @__PURE__ */ jsx(TemplatePicker, { onPick: (template) => change(fromTemplate(data, template)) });
+    return /* @__PURE__ */ jsx(TemplatePicker, { selected, onPick: (template) => change(fromTemplate(data, template)) });
   }
   const onChangeNode = (path, node) => change(setPath(data, path, node));
   const nodes = nodesOf(data);
@@ -279,29 +355,6 @@ function CompositeBlockEdit({ block = "", data = {}, selected, onChangeBlock }) 
     selected && /* @__PURE__ */ jsx(ResetBar, { data, onReset: (template) => change(fromTemplate(data, template)) }),
     /* @__PURE__ */ jsx(Nodes, { nodes, path: REGION_PATH, onChangeNode, labels: childBlockLabels(nodes) })
   ] });
-}
-function CompositeBlockIcon(props) {
-  return /* @__PURE__ */ jsxs(
-    "svg",
-    {
-      viewBox: "0 0 24 24",
-      fill: "none",
-      stroke: "currentColor",
-      strokeWidth: "1.5",
-      strokeLinecap: "round",
-      strokeLinejoin: "round",
-      "aria-hidden": "true",
-      focusable: "false",
-      ...props,
-      children: [
-        /* @__PURE__ */ jsx("rect", { x: "3", y: "3", width: "18", height: "18", rx: "2", strokeDasharray: "2 2" }),
-        /* @__PURE__ */ jsx("path", { d: "M7 7.5h10" }),
-        /* @__PURE__ */ jsx("rect", { x: "7", y: "10.5", width: "10", height: "3", rx: "0.5" }),
-        /* @__PURE__ */ jsx("rect", { x: "7", y: "15.5", width: "4.5", height: "2.5", rx: "0.5" }),
-        /* @__PURE__ */ jsx("rect", { x: "12.5", y: "15.5", width: "4.5", height: "2.5", rx: "0.5" })
-      ]
-    }
-  );
 }
 const SECTION_STYLE_FIELDS = ["blockWidth", "theme", "blockStyle"];
 const intl = { formatMessage: (message) => message?.defaultMessage ?? "" };
