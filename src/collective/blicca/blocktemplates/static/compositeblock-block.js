@@ -50,11 +50,11 @@ const sectionClass = (data) => {
   const modifier = classModifier(data.template?.id);
   return modifier ? `compositeblock compositeblock-${modifier}` : "compositeblock";
 };
-const compositeblock$1 = { "title": "Block aus Vorlage", "bar": { "template": "Vorlage: {{title}}" }, "field": { "text": "Text", "width": "Blockbreite", "theme": "Theme" }, "fieldset": { "section": "Abschnitt", "child": "{{title}} {{number}}" }, "note": { "unknown_block": "Der Blocktyp {{type}} ist in diesem Editor nicht verfügbar." }, "picker": { "title": "Vorlage für diesen Block wählen", "loading": "Vorlagen werden geladen …", "failed": "Die Vorlagen konnten nicht geladen werden. Laden Sie die Seite neu, um es erneut zu versuchen.", "none": "Es gibt noch keine Kompositblock-Vorlagen.", "folder": "Eine in Blockvorlagen anlegen", "empty": "Diese Vorlage enthält noch keine Blöcke." }, "reset": { "button": "Auf Vorlage zurücksetzen", "confirm": "Diesen Abschnitt durch die aktuelle Fassung seiner Vorlage ersetzen? Ihre Änderungen darin gehen verloren.", "failed": "Die Vorlage gibt es nicht mehr, oder sie konnte nicht geladen werden." } };
+const compositeblock$1 = { "title": "Block aus Vorlage", "bar": { "template": "Vorlage: {{title}}" }, "field": { "text": "Text", "width": "Blockbreite", "theme": "Theme" }, "fieldset": { "section": "Abschnitt", "child": "{{title}} {{number}}" }, "note": { "unknown_block": "Der Blocktyp {{type}} ist in diesem Editor nicht verfügbar." }, "picker": { "title": "Vorlage für diesen Block wählen", "loading": "Vorlagen werden geladen …", "failed": "Die Vorlagen konnten nicht geladen werden. Laden Sie die Seite neu, um es erneut zu versuchen.", "none": "Es gibt noch keine Kompositblock-Vorlagen.", "folder": "Eine in Blockvorlagen anlegen", "empty": "Diese Vorlage enthält noch keine Blöcke." }, "reset": { "button": "Auf Vorlage zurücksetzen", "confirm": "Diesen Abschnitt durch die aktuelle Fassung seiner Vorlage ersetzen? Ihre Änderungen darin gehen verloren.", "failed": "Die Vorlage gibt es nicht mehr, oder sie konnte nicht geladen werden.", "yes": "Zurücksetzen", "no": "Abbrechen" } };
 const de = {
   compositeblock: compositeblock$1
 };
-const compositeblock = { "title": "Block from template", "bar": { "template": "Template: {{title}}" }, "field": { "text": "Text", "width": "Block width", "theme": "Theme" }, "fieldset": { "section": "Section", "child": "{{title}} {{number}}" }, "note": { "unknown_block": "The block type {{type}} is not available in this editor." }, "picker": { "title": "Choose a template for this block", "loading": "Loading the templates …", "failed": "The templates could not be loaded. Reload the page to try again.", "none": "There are no Composite Block Templates yet.", "folder": "Add one in Block Templates", "empty": "This template has no blocks yet." }, "reset": { "button": "Reset to template", "confirm": "Replace this section with the current version of its template? Your changes in it are lost.", "failed": "The template is gone or could not be loaded." } };
+const compositeblock = { "title": "Block from template", "bar": { "template": "Template: {{title}}" }, "field": { "text": "Text", "width": "Block width", "theme": "Theme" }, "fieldset": { "section": "Section", "child": "{{title}} {{number}}" }, "note": { "unknown_block": "The block type {{type}} is not available in this editor." }, "picker": { "title": "Choose a template for this block", "loading": "Loading the templates …", "failed": "The templates could not be loaded. Reload the page to try again.", "none": "There are no Composite Block Templates yet.", "folder": "Add one in Block Templates", "empty": "This template has no blocks yet." }, "reset": { "button": "Reset to template", "confirm": "Replace this section with the current version of its template? Your changes in it are lost.", "failed": "The template is gone or could not be loaded.", "yes": "Reset", "no": "Cancel" } };
 const en = {
   compositeblock
 };
@@ -245,9 +245,10 @@ function TemplatePicker({ onPick }) {
 }
 const stop = (event) => event.stopPropagation();
 function ResetBar({ data, onReset }) {
+  const [asking, setAsking] = useState(false);
   const [failed, setFailed] = useState(false);
   const reset = async () => {
-    if (!window.confirm(translate("compositeblock.reset.confirm"))) return;
+    setAsking(false);
     try {
       const template = (await fetchTemplates()).find((item) => item.UID === data.template?.UID);
       if (!template) throw new Error("template gone");
@@ -259,7 +260,11 @@ function ResetBar({ data, onReset }) {
   };
   return /* @__PURE__ */ jsxs("div", { className: "compositeblock-bar", contentEditable: false, onKeyDown: stop, children: [
     /* @__PURE__ */ jsx("span", { className: "compositeblock-bar-label", children: translate("compositeblock.bar.template", { title: data.template?.title ?? "" }) }),
-    /* @__PURE__ */ jsx("button", { type: "button", className: "compositeblock-bar-reset", onClick: reset, children: translate("compositeblock.reset.button") }),
+    asking ? /* @__PURE__ */ jsxs(Fragment, { children: [
+      /* @__PURE__ */ jsx("span", { className: "compositeblock-bar-question", children: translate("compositeblock.reset.confirm") }),
+      /* @__PURE__ */ jsx("button", { type: "button", className: "compositeblock-bar-reset", onClick: reset, children: translate("compositeblock.reset.yes") }),
+      /* @__PURE__ */ jsx("button", { type: "button", className: "compositeblock-bar-cancel", onClick: () => setAsking(false), children: translate("compositeblock.reset.no") })
+    ] }) : /* @__PURE__ */ jsx("button", { type: "button", className: "compositeblock-bar-ask", onClick: () => setAsking(true), children: translate("compositeblock.reset.button") }),
     failed && /* @__PURE__ */ jsx("span", { className: "compositeblock-notice", children: translate("compositeblock.reset.failed") })
   ] });
 }
