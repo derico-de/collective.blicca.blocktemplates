@@ -16,9 +16,9 @@
   <property name="filter_content_types">True</property>
   <property name="allowed_content_types"/>
   <property name="allow_discussion">False</property>
-  <property name="default_view">view</property>
+  <property name="default_view">aurora-blocks-view</property>
   <property name="view_methods">
-    <element value="view"/>
+    <element value="aurora-blocks-view"/>
   </property>
   <property name="default_view_fallback">False</property>
   <property name="add_permission">cmf.AddPortalContent</property>
@@ -26,25 +26,21 @@
   <property name="schema">collective.blicca.blocktemplates.content.composite_block_template.ICompositeBlockTemplate</property>
   <property name="model_source"></property>
   <property name="model_file"></property>
+  <!-- volto.blocks makes the type blocks-enabled: Edit opens @@aurora-edit. -->
   <property name="behaviors">
     <element value="plone.basic"/>
     <element value="plone.namefromtitle"/>
-    <element value="plone.allowdiscussion"/>
-    <element value="plone.excludefromnavigation"/>
     <element value="plone.shortname"/>
-    <element value="plone.dublincore"/>
     <element value="plone.ownership"/>
-    <element value="plone.publication"/>
-    <element value="plone.categorization"/>
     <element value="plone.locking"/>
-    <element value="plone.textindexer"/>
-    <element value="plone.relateditems"/>
     <element value="plone.versioning"/>
+    <element value="volto.blocks"/>
   </property>
 
   <alias from="(Default)" to="(dynamic view)"/>
   <alias from="edit" to="@@edit"/>
   <alias from="sharing" to="@@sharing"/>
+  <alias from="view" to="(selected layout)"/>
 
   <action title="View"
           action_id="view"

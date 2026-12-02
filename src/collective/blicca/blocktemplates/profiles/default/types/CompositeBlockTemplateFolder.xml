@@ -18,9 +18,9 @@
     <element value="CompositeBlockTemplate"/>
   </property>
   <property name="allow_discussion">False</property>
-  <property name="default_view">view</property>
+  <property name="default_view">listing_view</property>
   <property name="view_methods">
-    <element value="view"/>
+    <element value="listing_view"/>
   </property>
   <property name="default_view_fallback">False</property>
   <property name="add_permission">cmf.AddPortalContent</property>
@@ -31,26 +31,16 @@
   <property name="behaviors">
     <element value="plone.basic"/>
     <element value="plone.namefromtitle"/>
-    <element value="plone.allowdiscussion"/>
-    <element value="plone.excludefromnavigation"/>
     <element value="plone.shortname"/>
-    <element value="plone.dublincore"/>
+    <element value="plone.excludefromnavigation"/>
     <element value="plone.ownership"/>
-    <element value="plone.publication"/>
-    <element value="plone.categorization"/>
     <element value="plone.locking"/>
-    <element value="plone.textindexer"/>
-    <element value="plone.relateditems"/>
-    <element value="plone.versioning"/>
-    <element value="plone.constraintypes"/>
-    <element value="plone.nextprevioustoggle"/>
-    <element value="plone.nextpreviousenabled"/>
-    <element value="plone.navigationroot"/>
   </property>
 
   <alias from="(Default)" to="(dynamic view)"/>
   <alias from="edit" to="@@edit"/>
   <alias from="sharing" to="@@sharing"/>
+  <alias from="view" to="(selected layout)"/>
 
   <action title="View"
           action_id="view"

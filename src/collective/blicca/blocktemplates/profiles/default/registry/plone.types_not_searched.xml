@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<registry>
+  <!-- Templates are editorial material, not pages: keep them out of site search. -->
+  <record name="plone.types_not_searched">
+    <value purge="false">
+      <element>CompositeBlockTemplateFolder</element>
+      <element>CompositeBlockTemplate</element>
+    </value>
+  </record>
+</registry>

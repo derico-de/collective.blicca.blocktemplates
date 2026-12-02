@@ -38,3 +38,12 @@ class TestUninstall:
     def test_addon_uninstalled(self):
         """Test addon is uninstalled."""
         assert not self.installer.is_product_installed("collective.blicca.blocktemplates")
+
+    @pytest.mark.parametrize("record", ["plone.displayed_types", "plone.types_not_searched"])
+    def test_types_leave_the_registry_lists(self, record):
+        types = api.portal.get_registry_record(record)
+        assert "CompositeBlockTemplate" not in types
+        assert "CompositeBlockTemplateFolder" not in types
+
+    def test_template_folder_stays(self):
+        assert "block-templates" in self.portal.objectIds()
