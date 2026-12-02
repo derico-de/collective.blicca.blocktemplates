@@ -50,6 +50,39 @@ const sectionClass = (data) => {
   const modifier = classModifier(data.template?.id);
   return modifier ? `compositeblock compositeblock-${modifier}` : "compositeblock";
 };
+const compositeblock$1 = { "title": "Block aus Vorlage", "bar": { "template": "Vorlage: {{title}}" }, "field": { "text": "Text", "width": "Blockbreite", "theme": "Theme" }, "fieldset": { "section": "Abschnitt", "child": "{{title}} {{number}}" }, "note": { "unknown_block": "Der Blocktyp {{type}} ist in diesem Editor nicht verfügbar." }, "picker": { "title": "Vorlage für diesen Block wählen", "loading": "Vorlagen werden geladen …", "failed": "Die Vorlagen konnten nicht geladen werden. Laden Sie die Seite neu, um es erneut zu versuchen.", "none": "Es gibt noch keine Kompositblock-Vorlagen.", "folder": "Eine in Blockvorlagen anlegen", "empty": "Diese Vorlage enthält noch keine Blöcke." }, "reset": { "button": "Auf Vorlage zurücksetzen", "confirm": "Diesen Abschnitt durch die aktuelle Fassung seiner Vorlage ersetzen? Ihre Änderungen darin gehen verloren.", "failed": "Die Vorlage gibt es nicht mehr, oder sie konnte nicht geladen werden." } };
+const de = {
+  compositeblock: compositeblock$1
+};
+const compositeblock = { "title": "Block from template", "bar": { "template": "Template: {{title}}" }, "field": { "text": "Text", "width": "Block width", "theme": "Theme" }, "fieldset": { "section": "Section", "child": "{{title}} {{number}}" }, "note": { "unknown_block": "The block type {{type}} is not available in this editor." }, "picker": { "title": "Choose a template for this block", "loading": "Loading the templates …", "failed": "The templates could not be loaded. Reload the page to try again.", "none": "There are no Composite Block Templates yet.", "folder": "Add one in Block Templates", "empty": "This template has no blocks yet." }, "reset": { "button": "Reset to template", "confirm": "Replace this section with the current version of its template? Your changes in it are lost.", "failed": "The template is gone or could not be loaded." } };
+const en = {
+  compositeblock
+};
+const locales = { de, en };
+function english(key) {
+  const found = key.split(".").reduce((node, part) => node?.[part], en);
+  return typeof found === "string" ? found : key;
+}
+const filledIn = (words, values) => words.replace(/\{\{(\w+)\}\}/g, (slot, name) => values[name] ?? slot);
+function translate(key, values = {}) {
+  const fallback = filledIn(english(key), values);
+  const options = { ...values, defaultValue: fallback, interpolation: { escapeValue: false } };
+  return getI18n()?.t(key, options) ?? fallback;
+}
+function blockTitleOf(node) {
+  const title = config.blocks?.blocksConfig?.[String(node["@type"])]?.title;
+  return typeof title === "string" ? title : String(node["@type"]);
+}
+function childBlockLabels(nodes) {
+  const seen = {};
+  return Object.fromEntries(
+    childBlocks(nodes).map(({ path, node }) => {
+      const title = blockTitleOf(node);
+      seen[title] = (seen[title] ?? 0) + 1;
+      return [path, translate("compositeblock.fieldset.child", { title, number: String(seen[title]) })];
+    })
+  );
+}
 const stop$2 = (event) => event.stopPropagation();
 function InlineField({ value, onChange, label }) {
   const ref = useRef(null);
@@ -89,25 +122,6 @@ function InlineField({ value, onChange, label }) {
     }
   );
 }
-const compositeblock$1 = { "title": "Block aus Vorlage", "bar": { "template": "Vorlage: {{title}}" }, "field": { "text": "Text", "width": "Blockbreite", "theme": "Theme" }, "fieldset": { "section": "Abschnitt", "child": "{{title}} {{number}}" }, "note": { "unknown_block": "Der Blocktyp {{type}} ist in diesem Editor nicht verfügbar." }, "picker": { "title": "Vorlage für diesen Block wählen", "loading": "Vorlagen werden geladen …", "failed": "Die Vorlagen konnten nicht geladen werden. Laden Sie die Seite neu, um es erneut zu versuchen.", "none": "Es gibt noch keine Kompositblock-Vorlagen.", "folder": "Eine in Blockvorlagen anlegen", "empty": "Diese Vorlage enthält noch keine Blöcke." }, "reset": { "button": "Auf Vorlage zurücksetzen", "confirm": "Diesen Abschnitt durch die aktuelle Fassung seiner Vorlage ersetzen? Ihre Änderungen darin gehen verloren.", "failed": "Die Vorlage gibt es nicht mehr, oder sie konnte nicht geladen werden." } };
-const de = {
-  compositeblock: compositeblock$1
-};
-const compositeblock = { "title": "Block from template", "bar": { "template": "Template: {{title}}" }, "field": { "text": "Text", "width": "Block width", "theme": "Theme" }, "fieldset": { "section": "Section", "child": "{{title}} {{number}}" }, "note": { "unknown_block": "The block type {{type}} is not available in this editor." }, "picker": { "title": "Choose a template for this block", "loading": "Loading the templates …", "failed": "The templates could not be loaded. Reload the page to try again.", "none": "There are no Composite Block Templates yet.", "folder": "Add one in Block Templates", "empty": "This template has no blocks yet." }, "reset": { "button": "Reset to template", "confirm": "Replace this section with the current version of its template? Your changes in it are lost.", "failed": "The template is gone or could not be loaded." } };
-const en = {
-  compositeblock
-};
-const locales = { de, en };
-function english(key) {
-  const found = key.split(".").reduce((node, part) => node?.[part], en);
-  return typeof found === "string" ? found : key;
-}
-const filledIn = (words, values) => words.replace(/\{\{(\w+)\}\}/g, (slot, name) => values[name] ?? slot);
-function translate(key, values = {}) {
-  const fallback = filledIn(english(key), values);
-  const options = { ...values, defaultValue: fallback, interpolation: { escapeValue: false } };
-  return getI18n()?.t(key, options) ?? fallback;
-}
 const MARK_TAGS = [
   ["bold", "strong"],
   ["italic", "em"],
@@ -131,12 +145,15 @@ class FallbackOnError extends Component {
     return this.state.failed ? this.props.fallback : this.props.children;
   }
 }
-function PloneBlock({ node }) {
+function PloneBlock({ node, label }) {
   const { type: _type, children: _children, id: _id, ...data } = node;
   const blockType = String(node["@type"] ?? "");
   const View = config.blocks?.blocksConfig?.[blockType]?.view;
   const notice = /* @__PURE__ */ jsx("p", { className: "compositeblock-notice", children: translate("compositeblock.note.unknown_block", { type: blockType }) });
-  return /* @__PURE__ */ jsx("div", { className: `block block-${blockType.replace(/[^A-Za-z0-9_-]+/g, "-")}`, children: View ? /* @__PURE__ */ jsx(FallbackOnError, { fallback: notice, children: /* @__PURE__ */ jsx(Suspense, { fallback: null, children: /* @__PURE__ */ jsx(View, { data, isEditMode: true }) }) }) : notice });
+  return /* @__PURE__ */ jsxs("div", { className: `block block-${blockType.replace(/[^A-Za-z0-9_-]+/g, "-")}`, children: [
+    label && /* @__PURE__ */ jsx("p", { className: "compositeblock-child-label", contentEditable: false, children: label }),
+    View ? /* @__PURE__ */ jsx(FallbackOnError, { fallback: notice, children: /* @__PURE__ */ jsx(Suspense, { fallback: null, children: /* @__PURE__ */ jsx(View, { data, isEditMode: true }) }) }) : notice
+  ] });
 }
 function TextElement({ node, path, onChangeNode }) {
   const tag = node.type === "blockquote" ? "blockquote" : String(node.type);
@@ -155,24 +172,25 @@ function TextElement({ node, path, onChangeNode }) {
     ) : /* @__PURE__ */ jsx(Nodes, { nodes: node.children ?? [], path: `${path}.children` })
   ) });
 }
-function Node({ node, path, onChangeNode }) {
+function Node({ node, path, onChangeNode, labels }) {
   if (typeof node.type !== "string") return /* @__PURE__ */ jsx(Leaf, { leaf: node });
-  if (node.type === PLONE_BLOCK) return /* @__PURE__ */ jsx(PloneBlock, { node });
+  if (node.type === PLONE_BLOCK) return /* @__PURE__ */ jsx(PloneBlock, { node, label: labels?.[path] });
   if (TEXT_ELEMENTS.includes(node.type)) {
     return /* @__PURE__ */ jsx(TextElement, { node, path, onChangeNode });
   }
   if (node.type === "a") {
     return /* @__PURE__ */ jsx("a", { href: String(node.url ?? ""), children: /* @__PURE__ */ jsx(Nodes, { nodes: node.children ?? [], path: `${path}.children` }) });
   }
-  return /* @__PURE__ */ jsx("div", { className: `compositeblock-node compositeblock-node-${node.type}`, children: /* @__PURE__ */ jsx(Nodes, { nodes: node.children ?? [], path: `${path}.children`, onChangeNode }) });
+  return /* @__PURE__ */ jsx("div", { className: `compositeblock-node compositeblock-node-${node.type}`, children: /* @__PURE__ */ jsx(Nodes, { nodes: node.children ?? [], path: `${path}.children`, onChangeNode, labels }) });
 }
-function Nodes({ nodes, path, onChangeNode }) {
+function Nodes({ nodes, path, onChangeNode, labels }) {
   return /* @__PURE__ */ jsx(Fragment, { children: nodes.map((node, index) => /* @__PURE__ */ jsx(
     Node,
     {
       node,
       path: `${path}.${index}`,
-      onChangeNode
+      onChangeNode,
+      labels
     },
     node.id ?? index
   )) });
@@ -251,9 +269,10 @@ function CompositeBlockEdit({ block = "", data = {}, selected, onChangeBlock }) 
     return /* @__PURE__ */ jsx(TemplatePicker, { onPick: (template) => change(fromTemplate(data, template)) });
   }
   const onChangeNode = (path, node) => change(setPath(data, path, node));
+  const nodes = nodesOf(data);
   return /* @__PURE__ */ jsxs("section", { className: sectionClass(data), children: [
     selected && /* @__PURE__ */ jsx(ResetBar, { data, onReset: (template) => change(fromTemplate(data, template)) }),
-    /* @__PURE__ */ jsx(Nodes, { nodes: nodesOf(data), path: REGION_PATH, onChangeNode })
+    /* @__PURE__ */ jsx(Nodes, { nodes, path: REGION_PATH, onChangeNode, labels: childBlockLabels(nodes) })
   ] });
 }
 function CompositeBlockIcon(props) {
@@ -288,8 +307,7 @@ function blockDataOf(node) {
 function schemaOf(node) {
   const entry = config.blocks?.blocksConfig?.[String(node["@type"])];
   if (!entry?.blockSchema) return null;
-  const schema = typeof entry.blockSchema === "function" ? entry.blockSchema({ formData: blockDataOf(node), intl }) : entry.blockSchema;
-  return { title: typeof entry.title === "string" ? entry.title : String(node["@type"]), schema };
+  return typeof entry.blockSchema === "function" ? entry.blockSchema({ formData: blockDataOf(node), intl }) : entry.blockSchema;
 }
 function hasThemes(data) {
   try {
@@ -318,22 +336,15 @@ function CompositeBlockSchema({ formData = {} } = {}) {
   const section = sectionFieldset(formData);
   const fieldsets = [section.fieldset];
   const properties = { ...section.properties };
-  const seen = {};
-  for (const { path, node } of childBlocks(nodesOf(formData))) {
+  const nodes = nodesOf(formData);
+  const labels = childBlockLabels(nodes);
+  for (const { path, node } of childBlocks(nodes)) {
     const child = schemaOf(node);
     if (!child) continue;
-    const names = (child.schema.fieldsets ?? []).flatMap((fieldset) => fieldset.fields ?? []).filter((name) => !SECTION_STYLE_FIELDS.includes(name) && child.schema.properties?.[name]);
+    const names = (child.fieldsets ?? []).flatMap((fieldset) => fieldset.fields ?? []).filter((name) => !SECTION_STYLE_FIELDS.includes(name) && child.properties?.[name]);
     if (!names.length) continue;
-    seen[child.title] = (seen[child.title] ?? 0) + 1;
-    fieldsets.push({
-      id: path,
-      title: translate("compositeblock.fieldset.child", {
-        title: child.title,
-        number: String(seen[child.title])
-      }),
-      fields: names.map((name) => `${path}.${name}`)
-    });
-    for (const name of names) properties[`${path}.${name}`] = child.schema.properties[name];
+    fieldsets.push({ id: path, title: labels[path], fields: names.map((name) => `${path}.${name}`) });
+    for (const name of names) properties[`${path}.${name}`] = child.properties[name];
   }
   return {
     title: translate("compositeblock.title"),
