@@ -6,3 +6,7 @@
   Aurora editor, and the Composite Block Template Folder the install creates
   at `/block-templates` to hold the templates. Both types stay out of the site
   search.
+- Add the composite block, "Block from template" in the Aurora editor: it
+  copies a template's blocks into a section named after the template, with
+  in-place text, each copied block's settings in the sidebar, and a reset to
+  the template.
