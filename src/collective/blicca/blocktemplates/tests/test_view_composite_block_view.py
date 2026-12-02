@@ -1,52 +1,50 @@
-"""Tests for CompositeBlockView view."""
+"""The public rendering of a composite block."""
 import pytest
 from plone import api
 from plone.app.testing import setRoles
 from plone.app.testing import TEST_USER_ID
 from zope.component import getMultiAdapter
 from zope.interface import alsoProvides
-from zope.publisher.browser import TestRequest
 
 from collective.blicca.blocktemplates.interfaces import ICollectiveBliccaBlocktemplatesLayer
-from collective.blicca.blocktemplates.testing import INTEGRATION_TESTING
 
 
-class TestViewCompositeBlockView:
-    """Test CompositeBlockView view."""
+VIEW_NAME = "aurora-block-plone-collective.compositeblock"
+HEADING = {"type": "h3", "id": "h1", "children": [{"text": "Our partners"}]}
 
-    layer = INTEGRATION_TESTING
 
-    def _make_request(self):
-        """A request carrying the addon browser layer."""
-        request = TestRequest()
-        alsoProvides(request, ICollectiveBliccaBlocktemplatesLayer)
-        return request
+@pytest.fixture
+def render(integration):
+    portal = integration["portal"]
+    request = integration["request"]
+    setRoles(portal, TEST_USER_ID, ["Manager"])
+    alsoProvides(request, ICollectiveBliccaBlocktemplatesLayer)
+    page = api.content.create(container=portal, type="Document", id="page", title="Page")
 
-    @pytest.fixture(autouse=True)
-    def _setup(self, integration):
-        self.portal = integration["portal"]
-        setRoles(self.portal, TEST_USER_ID, ["Manager"])
-        self.context = api.content.create(
-            container=self.portal,
-            type="Document",
-            id="test-document",
-            title="Test Document",
-        )
+    def render(data):
+        view = getMultiAdapter((page, request), name=VIEW_NAME)
+        view.data = {"@type": "plone-collective.compositeblock", **data}
+        return view()
 
-    def test_view_registered(self):
-        """Test view is registered."""
-        request = self._make_request()
-        view = getMultiAdapter(
-            (self.context, request),
-            name="aurora-block-plone-collective.compositeblock",
-        )
-        assert view is not None
+    return render
 
-    def test_view_name(self):
-        """Test view __name__."""
-        request = self._make_request()
-        view = getMultiAdapter(
-            (self.context, request),
-            name="aurora-block-plone-collective.compositeblock",
-        )
-        assert view.__name__ == "aurora-block-plone-collective.compositeblock"
+
+def test_renders_the_copied_blocks_in_a_section_named_after_the_template(render):
+    html = render({
+        "template": {"id": "gallery-ref-list", "title": "Gallery"},
+        "blocks": {"main": {"@type": "plate", "value": [HEADING]}},
+    })
+    assert '<section class="compositeblock compositeblock-gallery-ref-list">' in html
+    assert "Our partners" in html
+
+
+def test_a_template_id_unfit_for_a_class_is_reduced(render):
+    html = render({
+        "template": {"id": "Team Section!"},
+        "blocks": {"main": {"@type": "plate", "value": [HEADING]}},
+    })
+    assert 'class="compositeblock compositeblock-team-section"' in html
+
+
+def test_a_block_without_blocks_renders_nothing(render):
+    assert render({"template": {"id": "gallery-ref-list"}}) == ""

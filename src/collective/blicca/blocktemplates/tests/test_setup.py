@@ -45,5 +45,22 @@ class TestUninstall:
         assert "CompositeBlockTemplate" not in types
         assert "CompositeBlockTemplateFolder" not in types
 
+    def test_the_block_leaves_the_editor(self):
+        registry = self.portal.portal_registry
+        assert f"{ADDON_RECORD}.bundle" not in registry.records
+
     def test_template_folder_stays(self):
         assert "block-templates" in self.portal.objectIds()
+
+
+ADDON_RECORD = (
+    "plone.blicca.auroraeditor.blockaddons/collective.blicca.blocktemplates.compositeblock"
+)
+
+
+def test_the_block_is_registered_with_the_editor(integration):
+    bundle = api.portal.get_registry_record(f"{ADDON_RECORD}.bundle")
+    assert bundle == "++plone++collective.blicca.blocktemplates/compositeblock-block.js"
+    assert api.portal.get_registry_record(f"{ADDON_RECORD}.types") == [
+        "plone-collective.compositeblock"
+    ]
