@@ -31,9 +31,10 @@ export type CompositeBlockEditProps = {
 const stop = (event: SyntheticEvent) => event.stopPropagation();
 
 function ResetBar({ data, onReset }: { data: CompositeBlockData; onReset: (t: TemplateRecord) => void }) {
+  const [asking, setAsking] = useState(false);
   const [failed, setFailed] = useState(false);
   const reset = async () => {
-    if (!window.confirm(translate('compositeblock.reset.confirm'))) return;
+    setAsking(false);
     try {
       const template = (await fetchTemplates()).find((item) => item.UID === data.template?.UID);
       if (!template) throw new Error('template gone');
@@ -48,9 +49,21 @@ function ResetBar({ data, onReset }: { data: CompositeBlockData; onReset: (t: Te
       <span className="compositeblock-bar-label">
         {translate('compositeblock.bar.template', { title: data.template?.title ?? '' })}
       </span>
-      <button type="button" className="compositeblock-bar-reset" onClick={reset}>
-        {translate('compositeblock.reset.button')}
-      </button>
+      {asking ? (
+        <>
+          <span className="compositeblock-bar-question">{translate('compositeblock.reset.confirm')}</span>
+          <button type="button" className="compositeblock-bar-reset" onClick={reset}>
+            {translate('compositeblock.reset.yes')}
+          </button>
+          <button type="button" className="compositeblock-bar-cancel" onClick={() => setAsking(false)}>
+            {translate('compositeblock.reset.no')}
+          </button>
+        </>
+      ) : (
+        <button type="button" className="compositeblock-bar-ask" onClick={() => setAsking(true)}>
+          {translate('compositeblock.reset.button')}
+        </button>
+      )}
       {failed && <span className="compositeblock-notice">{translate('compositeblock.reset.failed')}</span>}
     </div>
   );

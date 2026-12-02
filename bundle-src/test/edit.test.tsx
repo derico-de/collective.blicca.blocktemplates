@@ -112,14 +112,15 @@ describe('a copied block', () => {
     expect(container.querySelector('.compositeblock-bar')?.textContent).toContain('Gallery reference list');
   });
 
-  it('resets to the current template after asking', async () => {
+  it('resets to the current template after asking in the bar', async () => {
     serve([{ ...TEMPLATE, value: [{ ...HEADING, children: [{ text: 'New heading' }] }] }]);
-    vi.spyOn(window, 'confirm').mockReturnValue(true);
     const onChangeBlock = vi.fn();
     const { getByText } = render(
       <CompositeBlockEdit block="b1" data={{ ...data, blockStyle: 'feature' }} selected onChangeBlock={onChangeBlock} />,
     );
     fireEvent.click(getByText('Reset to template'));
+    expect(getByText(/Your changes in it are lost/)).toBeTruthy();
+    fireEvent.click(getByText('Reset'));
     await waitFor(() => expect(onChangeBlock).toHaveBeenCalled());
     const next = onChangeBlock.mock.calls[0][1];
     expect(next.blockStyle).toBe('feature');
@@ -127,12 +128,14 @@ describe('a copied block', () => {
     expect(next.blocks.main.value[0].children).toEqual([{ text: 'New heading' }]);
   });
 
-  it('keeps its blocks when the reset is not confirmed', () => {
+  it('keeps its blocks when the reset is cancelled', () => {
     const fetchMock = serve([TEMPLATE]);
-    vi.spyOn(window, 'confirm').mockReturnValue(false);
-    const { getByText } = render(<CompositeBlockEdit block="b1" data={data} selected />);
+    const { getByText, queryByText } = render(<CompositeBlockEdit block="b1" data={data} selected />);
     fireEvent.click(getByText('Reset to template'));
+    fireEvent.click(getByText('Cancel'));
     expect(fetchMock).not.toHaveBeenCalled();
+    expect(queryByText(/Your changes in it are lost/)).toBeNull();
+    expect(getByText('Reset to template')).toBeTruthy();
   });
 });
 

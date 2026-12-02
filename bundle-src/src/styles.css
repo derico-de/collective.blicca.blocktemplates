@@ -83,6 +83,8 @@
   padding-block-end: 0.5rem;
   border-block-end: 1px dashed color-mix(in srgb, currentColor 35%, transparent);
 }
+.compositeblock-bar-ask,
+.compositeblock-bar-cancel,
 .compositeblock-bar-reset {
   padding: 0.125rem 0.5rem;
   border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
