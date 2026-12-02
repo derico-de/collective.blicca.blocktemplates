@@ -41,6 +41,12 @@
       />
 
 
+  <!-- A synced template's blocks are served live and never stored in the page. -->
+  <subscriber factory=".transform.CompositeBlockSerializer" provides="plone.restapi.interfaces.IBlockFieldSerializationTransformer" />
+  <subscriber factory=".transform.CompositeBlockSerializerRoot" provides="plone.restapi.interfaces.IBlockFieldSerializationTransformer" />
+  <subscriber factory=".transform.CompositeBlockDeserializer" provides="plone.restapi.interfaces.IBlockFieldDeserializationTransformer" />
+  <subscriber factory=".transform.CompositeBlockDeserializerRoot" provides="plone.restapi.interfaces.IBlockFieldDeserializationTransformer" />
+
   <include package=".upgrades" />
 
 

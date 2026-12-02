@@ -2,7 +2,9 @@
   "compositeblock": {
     "title": "Block from template",
     "bar": {
-      "template": "Template: {{title}}"
+      "template": "Template: {{title}}",
+      "synced": "Synced with template: {{title}}",
+      "edit": "Edit template"
     },
     "field": {
       "text": "Text",
@@ -26,7 +28,8 @@
       "choose": "Choose template",
       "search": "Search templates",
       "close": "Close",
-      "nomatch": "No template matches “{{query}}”."
+      "nomatch": "No template matches “{{query}}”.",
+      "synced": "Synced"
     },
     "reset": {
       "button": "Reset to template",

@@ -192,6 +192,36 @@ describe('a copied block', () => {
   });
 });
 
+describe('a synced block', () => {
+  const data = fromTemplate({}, { ...TEMPLATE, synced: true });
+
+  it('shows the template blocks without fields to type in', () => {
+    const { container } = render(<CompositeBlockEdit block="b1" data={data} onChangeBlock={vi.fn()} />);
+    expect(container.querySelector('textarea')).toBeNull();
+    expect(container.querySelector('h3')?.textContent).toBe('Our partners');
+  });
+
+  it('says so while selected and links to the template instead of a reset', () => {
+    const { getByRole, queryByText } = render(<CompositeBlockEdit block="b1" data={data} selected />);
+    expect(getByRole('link', { name: 'Edit template' }).getAttribute('href')).toBe(
+      'http://site/Plone/block-templates/gallery-ref-list/@@aurora-edit',
+    );
+    expect(queryByText('Reset to template')).toBeNull();
+    expect(queryByText(/Synced with template: Gallery reference list/)).toBeTruthy();
+  });
+});
+
+describe('the template dialog', () => {
+  it('marks the templates that keep pages in sync', async () => {
+    serve([{ ...TEMPLATE, synced: true }, { ...EMPTY, value: [HEADING] }]);
+    render(<CompositeBlockEdit block="b1" selected />);
+    const shown = within(await screen.findByRole('dialog'));
+    await waitFor(() => expect(shown.queryAllByRole('row')).toHaveLength(2));
+    const rows = shown.getAllByRole('row');
+    expect(rows.map((row) => Boolean(row.querySelector('.compositeblock-card-synced')))).toEqual([true, false]);
+  });
+});
+
 describe('the copied Plone blocks on the canvas', () => {
   const teaser = (id: string) => ({ type: 'ploneBlock', '@type': 'teaser', id, href: [], children: [{ text: '' }] });
   const data: CompositeBlockData = {

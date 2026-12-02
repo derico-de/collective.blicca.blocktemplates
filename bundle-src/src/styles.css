@@ -134,6 +134,17 @@
 .compositeblock-card-title {
   font-weight: 600;
 }
+.compositeblock-card-synced {
+  margin-inline-start: 0.5rem;
+  padding: 0 0.375rem;
+  border: 1px solid currentColor;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+.compositeblock-bar-edit {
+  color: inherit;
+}
 .compositeblock-card-description,
 .compositeblock-notice {
   opacity: 0.7;

@@ -13,3 +13,6 @@ class TestBrowser(e2e.BrowserScriptTestCase):
 
     def test_composite_block(self):
         self.run_script("composite-block.e2e.js")
+
+    def test_synced_block(self):
+        self.run_script("synced-block.e2e.js")

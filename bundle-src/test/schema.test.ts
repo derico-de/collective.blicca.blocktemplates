@@ -47,3 +47,10 @@ describe('the child fieldsets', () => {
     expect(CompositeBlockSchema({ formData: withNodes([unknown]) }).fieldsets).toHaveLength(1);
   });
 });
+
+describe('a synced block', () => {
+  it('offers only the section look: its blocks are the template’s', () => {
+    const formData = fromTemplate({}, { '@id': '', UID: 'u', id: 't', title: 'T', synced: true, value: [teaser('i1')] });
+    expect(CompositeBlockSchema({ formData }).fieldsets.map((fieldset) => fieldset.id)).toEqual(['default']);
+  });
+});

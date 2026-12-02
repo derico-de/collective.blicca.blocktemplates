@@ -13,3 +13,6 @@
 - Choose the template in a dialog with a card per template, showing the
   template's lead image, and a search. Templates get the lead image behavior
   (upgrade step 1003).
+- Add synced templates: with "Keep pages in sync" on, every page that uses
+  the template shows its current blocks and cannot change them; the page
+  stores only the reference.
