@@ -7,6 +7,7 @@ import { getStyleFieldDefinitionsFromRegistry } from "@plone/helpers";
 const COMPOSITE_BLOCK_TYPE = "plone-collective.compositeblock";
 const PLONE_BLOCK = "ploneBlock";
 const REGION_PATH = "blocks.main.value";
+const isSynced = (data) => Boolean(data.template?.synced);
 const nodesOf = (data) => Array.isArray(data.blocks?.main?.value) ? data.blocks.main.value : [];
 const isElement = (node) => typeof node.type === "string";
 const newId = () => Math.random().toString(36).slice(2, 12).padEnd(10, "0");
@@ -21,7 +22,12 @@ function withFreshIds(nodes) {
 function fromTemplate(data, template) {
   return {
     ...data,
-    template: { id: template.id, title: template.title, UID: template.UID },
+    template: {
+      id: template.id,
+      title: template.title,
+      UID: template.UID,
+      ...template.synced ? { synced: true, "@id": template["@id"] } : {}
+    },
     blocks: { main: { "@type": "plate", value: withFreshIds(template.value ?? []) } }
   };
 }
@@ -51,11 +57,11 @@ const sectionClass = (data) => {
   const modifier = classModifier(data.template?.id);
   return modifier ? `compositeblock compositeblock-${modifier}` : "compositeblock";
 };
-const compositeblock$1 = { "title": "Block aus Vorlage", "bar": { "template": "Vorlage: {{title}}" }, "field": { "text": "Text", "width": "Blockbreite", "theme": "Theme" }, "fieldset": { "section": "Abschnitt", "child": "{{title}} {{number}}" }, "note": { "unknown_block": "Der Blocktyp {{type}} ist in diesem Editor nicht verfügbar." }, "picker": { "title": "Vorlage wählen", "loading": "Vorlagen werden geladen …", "failed": "Die Vorlagen konnten nicht geladen werden. Laden Sie die Seite neu, um es erneut zu versuchen.", "none": "Es gibt noch keine Kompositblock-Vorlagen.", "folder": "Eine in Blockvorlagen anlegen", "empty": "Diese Vorlage enthält noch keine Blöcke.", "choose": "Vorlage wählen", "search": "Vorlagen durchsuchen", "close": "Schließen", "nomatch": "Keine Vorlage passt zu „{{query}}“." }, "reset": { "button": "Auf Vorlage zurücksetzen", "confirm": "Diesen Abschnitt durch die aktuelle Fassung seiner Vorlage ersetzen? Ihre Änderungen darin gehen verloren.", "failed": "Die Vorlage gibt es nicht mehr, oder sie konnte nicht geladen werden.", "yes": "Zurücksetzen", "no": "Abbrechen" } };
+const compositeblock$1 = { "title": "Block aus Vorlage", "bar": { "template": "Vorlage: {{title}}", "synced": "Synchron mit Vorlage: {{title}}", "edit": "Vorlage bearbeiten" }, "field": { "text": "Text", "width": "Blockbreite", "theme": "Theme" }, "fieldset": { "section": "Abschnitt", "child": "{{title}} {{number}}" }, "note": { "unknown_block": "Der Blocktyp {{type}} ist in diesem Editor nicht verfügbar." }, "picker": { "title": "Vorlage wählen", "loading": "Vorlagen werden geladen …", "failed": "Die Vorlagen konnten nicht geladen werden. Laden Sie die Seite neu, um es erneut zu versuchen.", "none": "Es gibt noch keine Kompositblock-Vorlagen.", "folder": "Eine in Blockvorlagen anlegen", "empty": "Diese Vorlage enthält noch keine Blöcke.", "choose": "Vorlage wählen", "search": "Vorlagen durchsuchen", "close": "Schließen", "nomatch": "Keine Vorlage passt zu „{{query}}“.", "synced": "Synchron" }, "reset": { "button": "Auf Vorlage zurücksetzen", "confirm": "Diesen Abschnitt durch die aktuelle Fassung seiner Vorlage ersetzen? Ihre Änderungen darin gehen verloren.", "failed": "Die Vorlage gibt es nicht mehr, oder sie konnte nicht geladen werden.", "yes": "Zurücksetzen", "no": "Abbrechen" } };
 const de = {
   compositeblock: compositeblock$1
 };
-const compositeblock = { "title": "Block from template", "bar": { "template": "Template: {{title}}" }, "field": { "text": "Text", "width": "Block width", "theme": "Theme" }, "fieldset": { "section": "Section", "child": "{{title}} {{number}}" }, "note": { "unknown_block": "The block type {{type}} is not available in this editor." }, "picker": { "title": "Choose a template", "loading": "Loading the templates …", "failed": "The templates could not be loaded. Reload the page to try again.", "none": "There are no Composite Block Templates yet.", "folder": "Add one in Block Templates", "empty": "This template has no blocks yet.", "choose": "Choose template", "search": "Search templates", "close": "Close", "nomatch": "No template matches “{{query}}”." }, "reset": { "button": "Reset to template", "confirm": "Replace this section with the current version of its template? Your changes in it are lost.", "failed": "The template is gone or could not be loaded.", "yes": "Reset", "no": "Cancel" } };
+const compositeblock = { "title": "Block from template", "bar": { "template": "Template: {{title}}", "synced": "Synced with template: {{title}}", "edit": "Edit template" }, "field": { "text": "Text", "width": "Block width", "theme": "Theme" }, "fieldset": { "section": "Section", "child": "{{title}} {{number}}" }, "note": { "unknown_block": "The block type {{type}} is not available in this editor." }, "picker": { "title": "Choose a template", "loading": "Loading the templates …", "failed": "The templates could not be loaded. Reload the page to try again.", "none": "There are no Composite Block Templates yet.", "folder": "Add one in Block Templates", "empty": "This template has no blocks yet.", "choose": "Choose template", "search": "Search templates", "close": "Close", "nomatch": "No template matches “{{query}}”.", "synced": "Synced" }, "reset": { "button": "Reset to template", "confirm": "Replace this section with the current version of its template? Your changes in it are lost.", "failed": "The template is gone or could not be loaded.", "yes": "Reset", "no": "Cancel" } };
 const en = {
   compositeblock
 };
@@ -249,7 +255,10 @@ function useTemplates() {
 function TemplateCard({ template }) {
   return /* @__PURE__ */ jsxs("div", { className: "compositeblock-card", children: [
     /* @__PURE__ */ jsx("div", { className: "compositeblock-card-image", children: template.image ? /* @__PURE__ */ jsx("img", { src: template.image, alt: "", loading: "lazy" }) : /* @__PURE__ */ jsx(CompositeBlockIcon, {}) }),
-    /* @__PURE__ */ jsx("span", { className: "compositeblock-card-title", children: template.title }),
+    /* @__PURE__ */ jsxs("span", { className: "compositeblock-card-title", children: [
+      template.title,
+      template.synced && /* @__PURE__ */ jsx("span", { className: "compositeblock-card-synced", children: translate("compositeblock.picker.synced") })
+    ] }),
     /* @__PURE__ */ jsx("span", { className: "compositeblock-card-description", children: isEmpty(template) ? translate("compositeblock.picker.empty") : template.description })
   ] });
 }
@@ -344,13 +353,25 @@ function ResetBar({ data, onReset }) {
     failed && /* @__PURE__ */ jsx("span", { className: "compositeblock-notice", children: translate("compositeblock.reset.failed") })
   ] });
 }
+function SyncedBar({ data }) {
+  return /* @__PURE__ */ jsxs("div", { className: "compositeblock-bar", contentEditable: false, onKeyDown: stop, children: [
+    /* @__PURE__ */ jsx("span", { className: "compositeblock-bar-label", children: translate("compositeblock.bar.synced", { title: data.template?.title ?? "" }) }),
+    data.template?.["@id"] && /* @__PURE__ */ jsx("a", { className: "compositeblock-bar-edit", href: `${data.template["@id"]}/@@aurora-edit`, target: "_blank", rel: "noreferrer", children: translate("compositeblock.bar.edit") })
+  ] });
+}
 function CompositeBlockEdit({ block = "", data = {}, selected, onChangeBlock }) {
   const change = (next) => onChangeBlock?.(block, next);
   if (!data.template) {
     return /* @__PURE__ */ jsx(TemplatePicker, { selected, onPick: (template) => change(fromTemplate(data, template)) });
   }
-  const onChangeNode = (path, node) => change(setPath(data, path, node));
   const nodes = nodesOf(data);
+  if (isSynced(data)) {
+    return /* @__PURE__ */ jsxs("section", { className: sectionClass(data), children: [
+      selected && /* @__PURE__ */ jsx(SyncedBar, { data }),
+      /* @__PURE__ */ jsx(Nodes, { nodes, path: REGION_PATH })
+    ] });
+  }
+  const onChangeNode = (path, node) => change(setPath(data, path, node));
   return /* @__PURE__ */ jsxs("section", { className: sectionClass(data), children: [
     selected && /* @__PURE__ */ jsx(ResetBar, { data, onReset: (template) => change(fromTemplate(data, template)) }),
     /* @__PURE__ */ jsx(Nodes, { nodes, path: REGION_PATH, onChangeNode, labels: childBlockLabels(nodes) })
@@ -394,7 +415,7 @@ function CompositeBlockSchema({ formData = {} } = {}) {
   const section = sectionFieldset(formData);
   const fieldsets = [section.fieldset];
   const properties = { ...section.properties };
-  const nodes = nodesOf(formData);
+  const nodes = isSynced(formData) ? [] : nodesOf(formData);
   const labels = childBlockLabels(nodes);
   for (const { path, node } of childBlocks(nodes)) {
     const child = schemaOf(node);
