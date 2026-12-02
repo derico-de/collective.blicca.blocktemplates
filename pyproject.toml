@@ -79,6 +79,7 @@ author_email = "md@derico.de"
 content_types = ["Composite Block Template Folder", "Composite Block Template"]
 behaviors = []
 services = []
+views = ["aurora-block-plone-collective.compositeblock"]
 
 [tool.pytest.ini_options]
 testpaths = ["src/collective/blicca/blocktemplates/tests"]

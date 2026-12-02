@@ -35,4 +35,7 @@
 
   <include package=".upgrades" />
 
+
+  <include package=".views" />
+
 </configure>

@@ -1,0 +1,15 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:browser="http://namespaces.zope.org/browser"
+    i18n_domain="collective.blicca.blocktemplates">
+
+  <browser:page
+      name="aurora-block-plone-collective.compositeblock"
+      for="*"
+      class=".composite_block_view.CompositeBlockView"
+      template="composite_block_view.pt"
+      permission="zope2.View"
+      layer="collective.blicca.blocktemplates.interfaces.ICollectiveBliccaBlocktemplatesLayer"
+      />
+
+</configure>
