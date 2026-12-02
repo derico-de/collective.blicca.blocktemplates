@@ -15,6 +15,7 @@
       description="Composite blocks for the Aurora editor, inserted from Composite Block Templates edited as content"
       provides="Products.GenericSetup.interfaces.EXTENSION"
       directory="profiles/default"
+      post_handler=".setuphandlers.post_install"
       />
 
   <genericsetup:registerProfile
@@ -23,13 +24,15 @@
       description="Uninstalls collective.blicca.blocktemplates"
       provides="Products.GenericSetup.interfaces.EXTENSION"
       directory="profiles/uninstall"
+      post_handler=".setuphandlers.uninstall"
       />
 
-  <genericsetup:importStep
-      name="collective.blicca.blocktemplates-uninstall"
-      title="Collective Blicca Blocktemplates uninstall"
-      description="Uninstall collective.blicca.blocktemplates"
-      handler="collective.blicca.blocktemplates.setuphandlers.uninstall"
+  <utility
+      factory=".setuphandlers.HiddenProfiles"
+      name="collective.blicca.blocktemplates-hiddenprofiles"
       />
+
+
+  <include package=".upgrades" />
 
 </configure>

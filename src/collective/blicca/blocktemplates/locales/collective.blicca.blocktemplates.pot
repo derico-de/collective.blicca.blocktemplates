@@ -1,16 +1,50 @@
+#--- PLEASE EDIT THE LINES BELOW CORRECTLY ---
+#SOME DESCRIPTIVE TITLE.
+#FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 msgid ""
 msgstr ""
-"Project-Id-Version: collective.blicca.blocktemplates\n"
-"POT-Creation-Date: 2026-12-02\n"
-"PO-Revision-Date: 2026-12-02\n"
-"Last-Translator: Maik Derstappen <md@derico.de>\n"
-"Language-Team: Plone <dev@plone.org>\n"
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-12-02 17:45+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Plural-Forms: nplurals=1; plural=0\n"
 "Language-Code: en\n"
 "Language-Name: English\n"
 "Preferred-Encodings: utf-8 latin1\n"
 "Domain: collective.blicca.blocktemplates\n"
-"X-Is-Fallback-For: en-au en-gb en-us en-ca\n"
+
+#: collective/blicca/blocktemplates/profiles/default/types/CompositeBlockTemplate.xml
+msgid "A set of blocks with their settings that authors insert as one composite block"
+msgstr ""
+
+#: collective/blicca/blocktemplates/configure.zcml:19
+msgid "Collective Blicca Blocktemplates"
+msgstr ""
+
+#: collective/blicca/blocktemplates/configure.zcml:28
+msgid "Collective Blicca Blocktemplates (uninstall)"
+msgstr ""
+
+#: collective/blicca/blocktemplates/profiles/default/types/CompositeBlockTemplate.xml
+msgid "Composite Block Template"
+msgstr ""
+
+#: collective/blicca/blocktemplates/profiles/default/types/CompositeBlockTemplateFolder.xml
+msgid "Composite Block Template Folder"
+msgstr ""
+
+#: collective/blicca/blocktemplates/configure.zcml:19
+msgid "Composite blocks for the Aurora editor, inserted from Composite Block Templates edited as content"
+msgstr ""
+
+#: collective/blicca/blocktemplates/profiles/default/types/CompositeBlockTemplateFolder.xml
+msgid "Holds the Composite Block Templates authors insert as composite blocks"
+msgstr ""
+
+#: collective/blicca/blocktemplates/configure.zcml:28
+msgid "Uninstalls collective.blicca.blocktemplates"
+msgstr ""
