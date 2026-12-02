@@ -24,20 +24,10 @@ def template_nodes(template):
     ]
 
 
-def find_templates(request):
+def find_templates():
+    # Templates have no language field, so a multilingual site's language filter keeps them.
     query = {"portal_type": TEMPLATE_TYPE, "sort_on": "getObjPositionInParent"}
-    if is_multilingual(request):
-        # plone.app.multilingual narrows every query to the current language.
-        query["Language"] = "all"
     return [brain.getObject() for brain in api.content.find(**query)]
-
-
-def is_multilingual(request):
-    try:
-        from plone.app.multilingual.interfaces import IPloneAppMultilingualInstalled
-    except ImportError:
-        return False
-    return IPloneAppMultilingualInstalled.providedBy(request)
 
 
 def template_record(template):
