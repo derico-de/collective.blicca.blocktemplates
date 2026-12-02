@@ -1,30 +1,16 @@
-"""Tests for upgrade step 1001 -> 1002."""
-import pytest
-from plone.app.testing import setRoles
-from plone.app.testing import TEST_USER_ID
+"""Upgrade step 1001 -> 1002 registers the composite block with the editor."""
+from plone import api
 
-from collective.blicca.blocktemplates.testing import INTEGRATION_TESTING
+from collective.blicca.blocktemplates.upgrades.v1002 import upgrade
 
 
-class TestUpgrade1002:
-    """Test upgrade to version 1002."""
+RECORD = "plone.blicca.auroraeditor.blockaddons/collective.blicca.blocktemplates.compositeblock"
 
-    layer = INTEGRATION_TESTING
 
-    @pytest.fixture(autouse=True)
-    def _setup(self, integration):
-        self.portal = integration["portal"]
-        setRoles(self.portal, TEST_USER_ID, ["Manager"])
-
-    def test_upgrade_handler_importable(self):
-        """Test the upgrade handler can be imported."""
-        from collective.blicca.blocktemplates.upgrades.v1002 import upgrade
-
-        assert callable(upgrade)
-
-    def test_upgrade_handler_runs(self):
-        """Test the upgrade handler can be executed."""
-        from collective.blicca.blocktemplates.upgrades.v1002 import upgrade
-
-        setup_tool = self.portal.portal_setup
-        upgrade(setup_tool)
+def test_upgrade_adds_the_block_addon_record(integration):
+    portal = integration["portal"]
+    registry = portal.portal_registry
+    for name in [name for name in registry.records if name.startswith(RECORD)]:
+        del registry.records[name]
+    upgrade(portal.portal_setup)
+    assert api.portal.get_registry_record(f"{RECORD}.enabled") is True

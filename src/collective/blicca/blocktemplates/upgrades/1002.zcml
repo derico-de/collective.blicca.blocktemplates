@@ -3,13 +3,6 @@
     xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
     i18n_domain="collective.blicca.blocktemplates">
 
-  <genericsetup:registerProfile
-      name="1002"
-      title="collective.blicca.blocktemplates: upgrade to 1002"
-      directory="1002"
-      provides="Products.GenericSetup.interfaces.EXTENSION"
-      />
-
   <genericsetup:upgradeSteps
       source="1001"
       destination="1002"
@@ -17,13 +10,8 @@
 
     <genericsetup:upgradeStep
         title="Register the composite block with the editor"
-        description="A custom upgrade step"
+        description="Add the IAuroraBlockAddon record that loads the composite block's bundle."
         handler=".v1002.upgrade"
-        />
-
-    <genericsetup:upgradeDepends
-        title="Apply profile version 1002"
-        import_profile="collective.blicca.blocktemplates.upgrades:1002"
         />
 
   </genericsetup:upgradeSteps>
