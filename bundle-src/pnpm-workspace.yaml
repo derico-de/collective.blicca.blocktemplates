@@ -1,0 +1,17 @@
+packages:
+  - '.'
+allowBuilds:
+  esbuild: true
+
+# The `@plone/*` packages pin their siblings exactly and not always at the same
+# version. These overrides hold the copies the editor holds
+# (`plone.blicca.auroraeditor/wrapper/pnpm-workspace.yaml`), so the tests see
+# one instance of each.
+minimumReleaseAgeExclude:
+  - playwright-core@1.65.2
+overrides:
+  '@plone/components': 5.0.0-alpha.7
+  '@plone/helpers': 2.0.0-alpha.12
+  '@plone/plate': 1.0.0-alpha.29
+  '@plone/quanta': 1.0.0-alpha.6
+  '@plone/registry': 4.0.0-alpha.9

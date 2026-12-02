@@ -1,0 +1,22 @@
+{
+  "compositeblock": {
+    "title": "Block from template",
+    "bar": { "template": "Template: {{title}}" },
+    "field": { "text": "Text", "width": "Block width", "theme": "Theme" },
+    "fieldset": { "section": "Section", "child": "{{title}} {{number}}" },
+    "note": { "unknown_block": "The block type {{type}} is not available in this editor." },
+    "picker": {
+      "title": "Choose a template for this block",
+      "loading": "Loading the templates …",
+      "failed": "The templates could not be loaded. Reload the page to try again.",
+      "none": "There are no Composite Block Templates yet.",
+      "folder": "Add one in Block Templates",
+      "empty": "This template has no blocks yet."
+    },
+    "reset": {
+      "button": "Reset to template",
+      "confirm": "Replace this section with the current version of its template? Your changes in it are lost.",
+      "failed": "The template is gone or could not be loaded."
+    }
+  }
+}

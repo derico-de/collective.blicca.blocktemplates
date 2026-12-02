@@ -1,0 +1,22 @@
+{
+  "compositeblock": {
+    "title": "Block aus Vorlage",
+    "bar": { "template": "Vorlage: {{title}}" },
+    "field": { "text": "Text", "width": "Blockbreite", "theme": "Theme" },
+    "fieldset": { "section": "Abschnitt", "child": "{{title}} {{number}}" },
+    "note": { "unknown_block": "Der Blocktyp {{type}} ist in diesem Editor nicht verfügbar." },
+    "picker": {
+      "title": "Vorlage für diesen Block wählen",
+      "loading": "Vorlagen werden geladen …",
+      "failed": "Die Vorlagen konnten nicht geladen werden. Laden Sie die Seite neu, um es erneut zu versuchen.",
+      "none": "Es gibt noch keine Kompositblock-Vorlagen.",
+      "folder": "Eine in Blockvorlagen anlegen",
+      "empty": "Diese Vorlage enthält noch keine Blöcke."
+    },
+    "reset": {
+      "button": "Auf Vorlage zurücksetzen",
+      "confirm": "Diesen Abschnitt durch die aktuelle Fassung seiner Vorlage ersetzen? Ihre Änderungen darin gehen verloren.",
+      "failed": "Die Vorlage gibt es nicht mehr, oder sie konnte nicht geladen werden."
+    }
+  }
+}
