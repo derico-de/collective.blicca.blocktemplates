@@ -25,6 +25,9 @@ Typical uses:
 - **Edited like the originals.** Plain text is typed in place. Each copied
   block's own settings appear in the sidebar, under the name it carries on
   the canvas ("Reference list 1").
+- **Synced or copied, the template decides.** A template set to keep pages
+  in sync appears on every page as it is now: change the template, and all
+  pages show the change. Otherwise each page gets a copy its authors edit.
 - **Kept out of the way.** `/block-templates` is hidden from the navigation,
   and neither type shows up in the site search.
 
@@ -91,6 +94,27 @@ Limits:
   place. Change formatted text in the template.
 - The chooser entry is named "Block from template" in English, so the slash
   menu finds it by English words only.
+
+## Synced templates
+
+Check **Keep pages in sync** on a template's **Content** tab to make it a
+synced template. Its dialog card carries a "Synced" mark.
+
+- A page shows the template's current blocks, on the published page and in
+  the editor. Authors cannot change them there: the canvas shows the blocks
+  without fields, and the bar of the selected section links to the template
+  instead of offering a reset. The section's width, theme and style stay the
+  page's own.
+- The page stores only the reference to the template. A save that sends
+  blocks of its own for the section does not store them.
+- Visitors see the blocks even when the template itself is private: making
+  a template synced publishes its blocks wherever it is used.
+- The setting applies to every page that uses the template, whenever it
+  changes. Turn it on, and pages that hold a copy show the template instead;
+  their copy is dropped the next time the page is saved. Turn it off, and
+  every synced section becomes a copy of the template as it is then, which
+  its page's authors can edit.
+- A synced section's words are not part of its page's search text.
 
 ## Markup and styling
 

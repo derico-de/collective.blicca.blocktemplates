@@ -7,7 +7,7 @@
 import config from '@plone/registry';
 import { getStyleFieldDefinitionsFromRegistry } from '@plone/helpers';
 
-import { COMPOSITE_BLOCK_TYPE, childBlocks, nodesOf, type CompositeBlockData, type PlateNode } from './data';
+import { COMPOSITE_BLOCK_TYPE, childBlocks, isSynced, nodesOf, type CompositeBlockData, type PlateNode } from './data';
 import { childBlockLabels } from './labels';
 import { translate } from '../i18n';
 
@@ -64,7 +64,7 @@ export function CompositeBlockSchema({ formData = {} }: { formData?: CompositeBl
   const section = sectionFieldset(formData);
   const fieldsets = [section.fieldset];
   const properties: Record<string, unknown> = { ...section.properties };
-  const nodes = nodesOf(formData);
+  const nodes = isSynced(formData) ? [] : nodesOf(formData);
   const labels = childBlockLabels(nodes);
 
   for (const { path, node } of childBlocks(nodes)) {

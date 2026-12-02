@@ -35,6 +35,11 @@ describe('a copy of a template', () => {
     expect(data.blocks?.main?.value[0].children).toEqual(HEADING.children);
   });
 
+  it('marks a synced template in the reference, with its address', () => {
+    const data = fromTemplate({}, { ...TEMPLATE, synced: true });
+    expect(data.template).toMatchObject({ UID: 'u-template', synced: true, '@id': TEMPLATE['@id'] });
+  });
+
   it('gives every element a new id and leaves the template untouched', () => {
     const [heading, group] = withFreshIds(TEMPLATE.value);
     const image = group.children![0].children![0];

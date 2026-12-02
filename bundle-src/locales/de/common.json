@@ -2,7 +2,9 @@
   "compositeblock": {
     "title": "Block aus Vorlage",
     "bar": {
-      "template": "Vorlage: {{title}}"
+      "template": "Vorlage: {{title}}",
+      "synced": "Synchron mit Vorlage: {{title}}",
+      "edit": "Vorlage bearbeiten"
     },
     "field": {
       "text": "Text",
@@ -26,7 +28,8 @@
       "choose": "Vorlage wählen",
       "search": "Vorlagen durchsuchen",
       "close": "Schließen",
-      "nomatch": "Keine Vorlage passt zu „{{query}}“."
+      "nomatch": "Keine Vorlage passt zu „{{query}}“.",
+      "synced": "Synchron"
     },
     "reset": {
       "button": "Auf Vorlage zurücksetzen",

@@ -39,7 +39,10 @@ function TemplateCard({ template }: { template: TemplateRecord }) {
       <div className="compositeblock-card-image">
         {template.image ? <img src={template.image} alt="" loading="lazy" /> : <CompositeBlockIcon />}
       </div>
-      <span className="compositeblock-card-title">{template.title}</span>
+      <span className="compositeblock-card-title">
+        {template.title}
+        {template.synced && <span className="compositeblock-card-synced">{translate('compositeblock.picker.synced')}</span>}
+      </span>
       <span className="compositeblock-card-description">
         {isEmpty(template) ? translate('compositeblock.picker.empty') : template.description}
       </span>

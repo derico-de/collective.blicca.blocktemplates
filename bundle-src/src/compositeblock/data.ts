@@ -17,13 +17,21 @@ export type PlateNode = {
   [key: string]: unknown;
 };
 
-export type TemplateRef = { id: string; title: string; UID: string };
+export type TemplateRef = {
+  id: string;
+  title: string;
+  UID: string;
+  /** Pages show the template's current blocks; the server serves them and stores no copy. */
+  synced?: boolean;
+  '@id'?: string;
+};
 
 export type TemplateRecord = TemplateRef & {
   '@id': string;
   description?: string;
   /** The preview scale of the template's lead image, if it has one. */
   image?: string | null;
+  synced?: boolean;
   value: PlateNode[];
 };
 
@@ -31,6 +39,8 @@ export type CompositeBlockData = Record<string, unknown> & {
   template?: TemplateRef;
   blocks?: { main?: { '@type': 'plate'; value: PlateNode[] } };
 };
+
+export const isSynced = (data: CompositeBlockData) => Boolean(data.template?.synced);
 
 export const nodesOf = (data: CompositeBlockData): PlateNode[] =>
   Array.isArray(data.blocks?.main?.value) ? data.blocks!.main!.value : [];
@@ -52,7 +62,12 @@ export function withFreshIds(nodes: PlateNode[]): PlateNode[] {
 export function fromTemplate(data: CompositeBlockData, template: TemplateRecord): CompositeBlockData {
   return {
     ...data,
-    template: { id: template.id, title: template.title, UID: template.UID },
+    template: {
+      id: template.id,
+      title: template.title,
+      UID: template.UID,
+      ...(template.synced ? { synced: true, '@id': template['@id'] } : {}),
+    },
     blocks: { main: { '@type': 'plate', value: withFreshIds(template.value ?? []) } },
   };
 }
