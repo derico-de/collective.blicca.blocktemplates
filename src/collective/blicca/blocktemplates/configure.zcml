@@ -32,4 +32,7 @@
       name="collective.blicca.blocktemplates-hiddenprofiles"
       />
 
+
+  <include package=".upgrades" />
+
 </configure>
