@@ -27,6 +27,14 @@
       post_handler=".setuphandlers.uninstall"
       />
 
+  <!-- Serves the committed editor bundle as ++plone++collective.blicca.blocktemplates/...
+       (block add-on contract §3.1); ++resource++ would load a second React. -->
+  <plone:static
+      name="collective.blicca.blocktemplates"
+      type="plone"
+      directory="static"
+      />
+
   <utility
       factory=".setuphandlers.HiddenProfiles"
       name="collective.blicca.blocktemplates-hiddenprofiles"
@@ -34,5 +42,11 @@
 
 
   <include package=".upgrades" />
+
+
+  <include package=".views" />
+
+
+  <include package=".api" />
 
 </configure>

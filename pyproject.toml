@@ -78,7 +78,8 @@ author_email = "md@derico.de"
 [tool.plone.backend_addon.settings.subtemplates]
 content_types = ["Composite Block Template Folder", "Composite Block Template"]
 behaviors = []
-services = []
+services = ["@composite-block-templates"]
+views = ["aurora-block-plone-collective.compositeblock"]
 
 [tool.pytest.ini_options]
 testpaths = ["src/collective/blicca/blocktemplates/tests"]

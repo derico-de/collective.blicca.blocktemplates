@@ -1,0 +1,19 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    i18n_domain="collective.blicca.blocktemplates">
+
+  <genericsetup:upgradeSteps
+      source="1001"
+      destination="1002"
+      profile="collective.blicca.blocktemplates:default">
+
+    <genericsetup:upgradeStep
+        title="Register the composite block with the editor"
+        description="Add the IAuroraBlockAddon record that loads the composite block's bundle."
+        handler=".v1002.upgrade"
+        />
+
+  </genericsetup:upgradeSteps>
+
+</configure>
