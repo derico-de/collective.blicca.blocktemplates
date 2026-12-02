@@ -3,13 +3,13 @@
  *  1. "Block from template" in the slash menu opens the template dialog: the
  *     editor's own dialog, styled, with each template's image. Typing goes
  *     into its search, Escape empties it and then closes the dialog, and the
- *     block's one button opens it again. The template picked is copied into a section named after it.
- *  2. Each copied Plone block carries its sidebar name on the canvas.
- *  3. Words typed in place and a field changed in the sidebar both stay:
- *     the sidebar once wrote its stale copy back over the typed words.
- *  4. Saved: the template reference, the typed heading and the nested field.
- *  5. The published page renders the section with the template's class.
- *  6. Reset to template asks in the bar, then brings back the template's words.
+ *     block's one button opens it again.
+ *  2. The template picked becomes the section's blocks, edited in place:
+ *     typing into its heading and into its paragraph with a bold word, the
+ *     sidebar showing the section for its text and the teaser for the teaser.
+ *  3. Saved: a container block holding the edited blocks.
+ *  4. The published page renders the section with the template's class.
+ *  5. Reset to template asks in the bar, then brings back the template's words.
  *
  * Run through tests/test_e2e.py (`uv run --frozen --extra test invoke e2e`).
  * Variables the script reads:
@@ -44,7 +44,7 @@ const CARD = `${DIALOG} [role="row"]`;
 const node = (type, text) => ({ type, children: [{ text }] });
 const TEMPLATE_VALUE = [
   node('h3', 'Our partners'),
-  node('p', 'A few words.'),
+  { type: 'p', children: [{ text: 'A ' }, { text: 'few', bold: true }, { text: ' words.' }] },
   {
     type: 'ploneBlock',
     '@type': 'teaser',
@@ -87,6 +87,9 @@ const retype = async (page, field, words) => {
   await page.keyboard.press('ControlOrMeta+a');
   await page.keyboard.type(words, { delay: 20 });
 };
+
+const sidebarShows = async (page, name) => (await page.locator(SIDEBAR).innerText()).includes(name);
+const leaves = (node) => node.children.map((leaf) => [leaf.text, Boolean(leaf.bold)]);
 
 run('composite-block', async (page) => {
   const { body: template } = await api('POST', '/block-templates', {
@@ -148,51 +151,60 @@ run('composite-block', async (page) => {
   console.log('ok: dialog: the block button opens it again');
   await pick.click();
   await page.locator(SECTION).waitFor({ timeout: 10000 });
-  const heading = page.locator(`${SECTION} textarea`).first();
-  expectEqual(await heading.inputValue(), 'Our partners', 'picked: the template words are copied');
+  const heading = page.locator(`${SECTION} h3`).first();
+  expectEqual(await heading.textContent(), 'Our partners', 'picked: the template blocks are the section blocks');
 
-  // -- 2. the names ------------------------------------------------------------
+  // -- 2. editing in place -----------------------------------------------------
+  await caretAtTheEnd(page, 'Our partners');
+  for (const _ of 'partners') await page.keyboard.press('Backspace');
+  await page.keyboard.type('friends', { delay: 20 });
+  expectEqual(await heading.textContent(), 'Our friends', 'canvas: typing into the heading');
+  expectEqual(await sidebarShows(page, 'Block from template'), true, 'sidebar: the section for its text');
+  await caretAtTheEnd(page, ' words.');
+  await page.keyboard.type(' More.', { delay: 20 });
   expectEqual(
-    await page.locator(`${SECTION} .compositeblock-child-label`).allInnerTexts(),
-    ['TEASER 1'],
-    'canvas: the teaser carries its sidebar name',
+    await page.locator(`${SECTION} [data-slate-node="element"]`, { hasText: 'A few' }).last().textContent(),
+    'A few words. More.',
+    'canvas: typing into the paragraph with a bold word',
   );
-
-  // -- 3. typing, then the sidebar ---------------------------------------------
-  await retype(page, heading, 'Our friends');
-  // The child fieldsets start folded under the name the canvas shows.
-  await page.locator(SIDEBAR).getByText('Teaser 1', { exact: true }).click();
+  await page.locator(`${SECTION} .block-teaser`).first().click();
   const title = page.locator(SIDEBAR).getByLabel('Title', { exact: true });
   await title.waitFor({ timeout: 15000 });
+  expectEqual(await sidebarShows(page, 'Teaser'), true, 'sidebar: the teaser for the teaser');
   await retype(page, title, 'Edited in the sidebar');
   await page.waitForTimeout(500);
-  expectEqual(await heading.inputValue(), 'Our friends', 'sidebar: the typed heading stays');
+  expectEqual(await heading.textContent(), 'Our friends', 'sidebar: the typed heading stays');
   await shoot(page, '2-edited');
 
-  // -- 4. saved ----------------------------------------------------------------
+  // -- 3. saved ----------------------------------------------------------------
   await save(page);
   const block = await storedBlock();
-  const copied = block.blocks.main.value;
+  expectEqual(block.type, 'ploneContainer', 'saved: a container block');
   expectEqual(block.template.UID, template.UID, 'saved: the template reference');
-  expectEqual(copied[0].children, [{ text: 'Our friends' }], 'saved: the typed heading');
-  expectEqual(copied[2].title, 'Edited in the sidebar', 'saved: the sidebar field in the copied teaser');
+  expectEqual(block.children[0].children, [{ text: 'Our friends' }], 'saved: the typed heading');
+  expectEqual(
+    leaves(block.children[1]),
+    [['A ', false], ['few', true], [' words. More.', false]],
+    'saved: the paragraph keeps its bold word',
+  );
+  expectEqual(block.children[2].title, 'Edited in the sidebar', 'saved: the sidebar field in the teaser');
 
-  // -- 5. the published page ---------------------------------------------------
+  // -- 4. the published page ---------------------------------------------------
   await page.goto(`${BASE}/${FOLDER_ID}/${PAGE_ID}`, { waitUntil: 'domcontentloaded' });
   const published = page.locator(`section.compositeblock.compositeblock-${TEMPLATE_ID}`);
   expectEqual(await published.locator('h3').first().textContent(), 'Our friends', 'public: the section with its heading');
-  expectEqual(await published.locator('.compositeblock-child-label').count(), 0, 'public: no canvas names');
+  expectEqual(await published.locator('p strong').first().textContent(), 'few', 'public: the bold word');
   await shoot(page, '3-public');
 
-  // -- 6. reset ----------------------------------------------------------------
+  // -- 5. reset ----------------------------------------------------------------
   await openEditor(page, `${FOLDER_ID}/${PAGE_ID}`);
-  await heading.click();
+  await caretAtTheEnd(page, 'Our friends');
   await page.locator(`${SECTION} .compositeblock-bar-ask`).click();
   await page.locator(`${SECTION} .compositeblock-bar-reset`).click();
-  await page.waitForFunction(
-    (selector) => document.querySelector(selector)?.value === 'Our partners',
-    `${SECTION} textarea`,
-    { timeout: 10000 },
-  ).catch(() => {});
-  expectEqual(await heading.inputValue(), 'Our partners', 'reset: the template words are back');
+  await page
+    .waitForFunction((selector) => document.querySelector(selector)?.textContent === 'Our partners', `${SECTION} h3`, {
+      timeout: 10000,
+    })
+    .catch(() => {});
+  expectEqual(await heading.textContent(), 'Our partners', 'reset: the template words are back');
 }, { cleanup, context: DESKTOP });

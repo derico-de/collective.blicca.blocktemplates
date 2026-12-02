@@ -7,16 +7,11 @@
       "edit": "Edit template"
     },
     "field": {
-      "text": "Text",
       "width": "Block width",
       "theme": "Theme"
     },
     "fieldset": {
-      "section": "Section",
-      "child": "{{title}} {{number}}"
-    },
-    "note": {
-      "unknown_block": "The block type {{type}} is not available in this editor."
+      "section": "Section"
     },
     "picker": {
       "title": "Choose a template",

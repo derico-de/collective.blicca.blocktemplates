@@ -22,9 +22,9 @@ Typical uses:
 - **A copy with a memory.** The copied blocks sit in a section that knows its
   template: **Reset to template** replaces them with the template's current
   blocks, keeping the section's own look.
-- **Edited like the originals.** Plain text is typed in place. Each copied
-  block's own settings appear in the sidebar, under the name it carries on
-  the canvas ("Reference list 1").
+- **Edited like the rest of the page.** The copied blocks are blocks of the
+  page: authors type and format their text, add, move and remove blocks in
+  the section, and a Plone block in it opens its own settings.
 - **Synced or copied, the template decides.** A template set to keep pages
   in sync appears on every page as it is now: change the template, and all
   pages show the change. Otherwise each page gets a copy its authors edit.
@@ -80,9 +80,10 @@ editors only, and that is enough for authors with editing rights to insert them.
    Templates without blocks are listed, but cannot be picked. A block closed
    without a template keeps a **Choose template** button that opens the
    dialog again.
-3. Type the words in place and set up the copied blocks in the sidebar. The
-   sidebar's first fieldset holds the section's width and theme, and the
-   editor's Style control applies to the whole section.
+3. Edit the section's blocks like any blocks of the page. With the caret in
+   the section's text, the sidebar shows the section's width and theme, and
+   the editor's Style control applies to the whole section; a Plone block in
+   the section shows its own settings.
 
 The copy does not follow later changes to the template. Select the section
 and use **Reset to template** to take them over; that discards what was
@@ -90,8 +91,6 @@ typed into the copy.
 
 Limits:
 
-- Formatted text (bold, links) is shown, but only plain text is typed in
-  place. Change formatted text in the template.
 - The chooser entry is named "Block from template" in English, so the slash
   menu finds it by English words only.
 
@@ -101,9 +100,9 @@ Check **Keep pages in sync** on a template's **Content** tab to make it a
 synced template. Its dialog card carries a "Synced" mark.
 
 - A page shows the template's current blocks, on the published page and in
-  the editor. Authors cannot change them there: the canvas shows the blocks
-  without fields, and the bar of the selected section links to the template
-  instead of offering a reset. The section's width, theme and style stay the
+  the editor. Authors cannot change them there: the editor shows them
+  read-only, a press on them selects the section, and the bar of the
+  selected section links to the template instead of offering a reset. The section's width, theme and style stay the
   page's own.
 - The page stores only the reference to the template. A save that sends
   blocks of its own for the section does not store them.
@@ -122,7 +121,7 @@ The section renders as
 
 ```html
 <section class="compositeblock compositeblock-gallery-reference-list">
-  <!-- the copied blocks, rendered as on any page -->
+  <!-- the section's blocks, rendered as on any page -->
 </section>
 ```
 

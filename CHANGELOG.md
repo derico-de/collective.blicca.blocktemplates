@@ -16,3 +16,7 @@
 - Add synced templates: with "Keep pages in sync" on, every page that uses
   the template shows its current blocks and cannot change them; the page
   stores only the reference.
+- Make the composite block a container block of the Aurora editor: the
+  section's blocks are blocks of the page, edited in place with the editor's
+  own tools, formatted text included. Synced sections show theirs locked.
+  Upgrade step 1004 moves stored composite blocks to the new shape.

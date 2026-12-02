@@ -1,15 +1,11 @@
-/** The public rendering in Aurora proper; Blicca renders it on the server. */
-import { REGION_PATH, nodesOf, sectionClass, type CompositeBlockData } from './data';
-import Nodes from './Nodes';
+// The public rendering in Aurora proper, around the blocks it is given; Blicca renders it on the server.
+import type { ReactNode } from 'react';
 
-export function CompositeBlockView({ data = {} }: { data?: CompositeBlockData }) {
-  const nodes = nodesOf(data);
-  if (!nodes.length) return null;
-  return (
-    <section className={sectionClass(data)}>
-      <Nodes nodes={nodes} path={REGION_PATH} />
-    </section>
-  );
+import { sectionClass, type CompositeBlockData } from './data';
+
+export function CompositeBlockView({ data = {}, children }: { data?: CompositeBlockData; children?: ReactNode }) {
+  if (!data.template) return null;
+  return <section className={sectionClass(data)}>{children}</section>;
 }
 
 export default CompositeBlockView;

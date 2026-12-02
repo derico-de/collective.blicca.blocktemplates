@@ -3,10 +3,9 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import userEvent from '@testing-library/user-event';
 import config from '@plone/registry';
 
-import { fromTemplate, type CompositeBlockData, type TemplateRecord } from '../src/compositeblock/data';
+import { fromTemplate, type TemplateRecord } from '../src/compositeblock/data';
 import CompositeBlockEdit from '../src/compositeblock/CompositeBlockEdit';
 import CompositeBlockView from '../src/compositeblock/CompositeBlockView';
-import CompositeBlockSchema from '../src/compositeblock/schema';
 import { installUpstreamRegistry } from './upstream-registry';
 
 beforeAll(() => {
@@ -44,7 +43,16 @@ describe('a new block', () => {
   it('opens the template dialog once selected and copies the template picked', async () => {
     const fetchMock = serve([TEMPLATE, EMPTY]);
     const onChangeBlock = vi.fn();
-    render(<CompositeBlockEdit block="b1" data={{ blockWidth: 'layout' }} selected onChangeBlock={onChangeBlock} />);
+    const onChangeChildren = vi.fn();
+    render(
+      <CompositeBlockEdit
+        block="b1"
+        data={{ blockWidth: 'layout' }}
+        selected
+        onChangeBlock={onChangeBlock}
+        onChangeChildren={onChangeChildren}
+      />,
+    );
     await userEvent.click(await card('Gallery reference list'));
     expect(fetchMock).toHaveBeenCalledWith(
       'http://site/Plone/@composite-block-templates',
@@ -54,7 +62,7 @@ describe('a new block', () => {
     expect(id).toBe('b1');
     expect(data.blockWidth).toBe('layout');
     expect(data.template.UID).toBe('u-gallery');
-    expect(data.blocks.main.value.map((node: any) => node.children)).toEqual([HEADING.children, BOLD.children]);
+    expect(onChangeChildren.mock.calls[0][0].map((node: any) => node.children)).toEqual([HEADING.children, BOLD.children]);
   });
 
   it('keeps the dialog closed until selected, and one button opens it', async () => {
@@ -132,53 +140,46 @@ describe('a new block', () => {
   });
 });
 
+const CHILDREN = <h3 className="the-children">Our partners</h3>;
+
 describe('a copied block', () => {
-  const data = fromTemplate({}, TEMPLATE);
+  const { data } = fromTemplate({}, TEMPLATE);
 
-  it('renders in a section named after its template', () => {
-    const { container } = render(<CompositeBlockEdit block="b1" data={data} />);
-    expect(container.querySelector('section.compositeblock.compositeblock-gallery-ref-list')).toBeTruthy();
+  it('holds its blocks in a section named after its template', () => {
+    const { container } = render(<CompositeBlockEdit block="b1" data={data}>{CHILDREN}</CompositeBlockEdit>);
+    expect(container.querySelector('section.compositeblock.compositeblock-gallery-ref-list > .the-children')).toBeTruthy();
   });
 
-  it('types unformatted text in place, into the copied node', () => {
-    const onChangeBlock = vi.fn();
-    const { getAllByLabelText } = render(
-      <CompositeBlockEdit block="b1" data={data} onChangeBlock={onChangeBlock} />,
-    );
-    const [field] = getAllByLabelText('Text');
-    fireEvent.change(field, { target: { value: 'Typed' } });
-    const next = onChangeBlock.mock.calls[0][1];
-    expect(next.blocks.main.value[0]).toMatchObject({ type: 'h3', children: [{ text: 'Typed' }] });
-    expect(next.blocks.main.value[1]).toBe(data.blocks!.main!.value[1]);
-  });
-
-  it('draws formatted text as it is, without a field', () => {
-    const { container, getAllByLabelText } = render(<CompositeBlockEdit block="b1" data={data} />);
-    expect(getAllByLabelText('Text')).toHaveLength(1);
-    expect(container.querySelector('.block-p > p > strong')?.textContent).toBe('Bold words');
-  });
-
-  it('shows the reset bar only while selected', () => {
+  it('shows the reset bar only while selected, as chrome', () => {
     const { container, rerender } = render(<CompositeBlockEdit block="b1" data={data} />);
     expect(container.querySelector('.compositeblock-bar')).toBeNull();
     rerender(<CompositeBlockEdit block="b1" data={data} selected />);
-    expect(container.querySelector('.compositeblock-bar')?.textContent).toContain('Gallery reference list');
+    const bar = container.querySelector('.compositeblock-bar');
+    expect(bar?.textContent).toContain('Gallery reference list');
+    expect(bar?.getAttribute('contenteditable')).toBe('false');
   });
 
   it('resets to the current template after asking in the bar', async () => {
     serve([{ ...TEMPLATE, value: [{ ...HEADING, children: [{ text: 'New heading' }] }] }]);
     const onChangeBlock = vi.fn();
+    const onChangeChildren = vi.fn();
     const { getByText } = render(
-      <CompositeBlockEdit block="b1" data={{ ...data, blockStyle: 'feature' }} selected onChangeBlock={onChangeBlock} />,
+      <CompositeBlockEdit
+        block="b1"
+        data={{ ...data, blockStyle: 'feature' }}
+        selected
+        onChangeBlock={onChangeBlock}
+        onChangeChildren={onChangeChildren}
+      />,
     );
     fireEvent.click(getByText('Reset to template'));
     expect(getByText(/Your changes in it are lost/)).toBeTruthy();
     fireEvent.click(getByText('Reset'));
-    await waitFor(() => expect(onChangeBlock).toHaveBeenCalled());
-    const next = onChangeBlock.mock.calls[0][1];
-    expect(next.blockStyle).toBe('feature');
-    expect(next.blocks.main.value).toHaveLength(1);
-    expect(next.blocks.main.value[0].children).toEqual([{ text: 'New heading' }]);
+    await waitFor(() => expect(onChangeChildren).toHaveBeenCalled());
+    expect(onChangeBlock.mock.calls[0][1].blockStyle).toBe('feature');
+    const [children] = onChangeChildren.mock.calls[0];
+    expect(children).toHaveLength(1);
+    expect(children[0].children).toEqual([{ text: 'New heading' }]);
   });
 
   it('keeps its blocks when the reset is cancelled', () => {
@@ -193,16 +194,19 @@ describe('a copied block', () => {
 });
 
 describe('a synced block', () => {
-  const data = fromTemplate({}, { ...TEMPLATE, synced: true });
+  const { data } = fromTemplate({}, { ...TEMPLATE, synced: true });
 
-  it('shows the template blocks without fields to type in', () => {
-    const { container } = render(<CompositeBlockEdit block="b1" data={data} onChangeBlock={vi.fn()} />);
-    expect(container.querySelector('textarea')).toBeNull();
-    expect(container.querySelector('h3')?.textContent).toBe('Our partners');
+  it('shows the blocks the editor gives it', () => {
+    const { container } = render(
+      <CompositeBlockEdit block="b1" data={data} locked>
+        {CHILDREN}
+      </CompositeBlockEdit>,
+    );
+    expect(container.querySelector('section.compositeblock > .the-children')).toBeTruthy();
   });
 
   it('says so while selected and links to the template instead of a reset', () => {
-    const { getByRole, queryByText } = render(<CompositeBlockEdit block="b1" data={data} selected />);
+    const { getByRole, queryByText } = render(<CompositeBlockEdit block="b1" data={data} locked selected />);
     expect(getByRole('link', { name: 'Edit template' }).getAttribute('href')).toBe(
       'http://site/Plone/block-templates/gallery-ref-list/@@aurora-edit',
     );
@@ -220,41 +224,20 @@ describe('the template dialog', () => {
     const rows = shown.getAllByRole('row');
     expect(rows.map((row) => Boolean(row.querySelector('.compositeblock-card-synced')))).toEqual([true, false]);
   });
-});
 
-describe('the copied Plone blocks on the canvas', () => {
-  const teaser = (id: string) => ({ type: 'ploneBlock', '@type': 'teaser', id, href: [], children: [{ text: '' }] });
-  const data: CompositeBlockData = {
-    template: { id: 't', title: 'T', UID: 'u' },
-    blocks: { main: { '@type': 'plate', value: [HEADING, teaser('t1'), teaser('t2')] } },
-  };
-  const labelsIn = (container: HTMLElement) =>
-    [...container.querySelectorAll('.compositeblock-child-label')].map((label) => label.textContent);
-
-  it('carry the name of their sidebar fieldset, so an empty one can be found', () => {
-    const { container } = render(<CompositeBlockEdit block="b1" data={data} />);
-    const fieldsets = CompositeBlockSchema({ formData: data }).fieldsets.slice(1).map((fieldset) => fieldset.title);
-    expect(labelsIn(container)).toEqual(fieldsets);
-  });
-
-  it('carry no name in the view', () => {
-    expect(labelsIn(render(<CompositeBlockView data={data} />).container)).toEqual([]);
+  it('picks a synced template locked', async () => {
+    serve([{ ...TEMPLATE, synced: true }]);
+    const onChangeBlock = vi.fn();
+    render(<CompositeBlockEdit block="b1" selected onChangeBlock={onChangeBlock} onChangeChildren={vi.fn()} />);
+    await userEvent.click(await within(await screen.findByRole('dialog')).findByRole('row', { name: /Gallery/ }));
+    expect(onChangeBlock.mock.calls[0][1]).toMatchObject({ locked: true, template: { synced: true } });
   });
 });
 
 describe('the view', () => {
-  it('draws the copy without fields and nothing for an empty block', () => {
-    const { container } = render(<CompositeBlockView data={fromTemplate({}, TEMPLATE)} />);
-    expect(container.querySelector('textarea')).toBeNull();
-    expect(container.querySelector('h3')?.textContent).toBe('Our partners');
+  it('holds the blocks it is given in the section, and nothing without', () => {
+    const { container } = render(<CompositeBlockView data={fromTemplate({}, TEMPLATE).data}>{CHILDREN}</CompositeBlockView>);
+    expect(container.querySelector('section.compositeblock-gallery-ref-list > .the-children')).toBeTruthy();
     expect(render(<CompositeBlockView data={{}} />).container.innerHTML).toBe('');
-  });
-
-  it('draws a copied Plone block with its own view', () => {
-    const image = { type: 'ploneBlock', '@type': 'image', id: 'i1', url: '', children: [{ text: '' }] };
-    const { container } = render(
-      <CompositeBlockView data={{ template: { id: 't', title: 'T', UID: 'u' }, blocks: { main: { '@type': 'plate', value: [image] } } }} />,
-    );
-    expect(container.querySelector('.block.block-image')).toBeTruthy();
   });
 });
