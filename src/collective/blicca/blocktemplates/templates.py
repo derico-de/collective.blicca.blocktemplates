@@ -30,6 +30,16 @@ def find_templates():
     return [brain.getObject() for brain in api.content.find(**query)]
 
 
+# A scale wide enough for a card in the template chooser.
+PREVIEW_SCALE = "preview"
+
+
+def preview_url(template):
+    if not getattr(template, "image", None):
+        return None
+    return f"{template.absolute_url()}/@@images/image/{PREVIEW_SCALE}"
+
+
 def template_record(template):
     return {
         "@id": template.absolute_url(),
@@ -37,5 +47,6 @@ def template_record(template):
         "id": template.getId(),
         "title": template.Title(),
         "description": template.Description(),
+        "image": preview_url(template),
         "value": template_nodes(template),
     }

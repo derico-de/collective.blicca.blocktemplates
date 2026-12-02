@@ -1,30 +1,13 @@
-"""Tests for upgrade step 1002 -> 1003."""
-import pytest
-from plone.app.testing import setRoles
-from plone.app.testing import TEST_USER_ID
-
-from collective.blicca.blocktemplates.testing import INTEGRATION_TESTING
+"""Upgrade step 1002 -> 1003 gives the template its lead image."""
+from collective.blicca.blocktemplates.upgrades.v1003 import upgrade
 
 
-class TestUpgrade1003:
-    """Test upgrade to version 1003."""
+LEAD_IMAGE = "plone.leadimage"
 
-    layer = INTEGRATION_TESTING
 
-    @pytest.fixture(autouse=True)
-    def _setup(self, integration):
-        self.portal = integration["portal"]
-        setRoles(self.portal, TEST_USER_ID, ["Manager"])
-
-    def test_upgrade_handler_importable(self):
-        """Test the upgrade handler can be imported."""
-        from collective.blicca.blocktemplates.upgrades.v1003 import upgrade
-
-        assert callable(upgrade)
-
-    def test_upgrade_handler_runs(self):
-        """Test the upgrade handler can be executed."""
-        from collective.blicca.blocktemplates.upgrades.v1003 import upgrade
-
-        setup_tool = self.portal.portal_setup
-        upgrade(setup_tool)
+def test_upgrade_adds_the_lead_image_behavior(integration):
+    portal = integration["portal"]
+    fti = portal.portal_types["CompositeBlockTemplate"]
+    fti.behaviors = tuple(name for name in fti.behaviors if name != LEAD_IMAGE)
+    upgrade(portal.portal_setup)
+    assert LEAD_IMAGE in fti.behaviors
