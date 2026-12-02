@@ -3,13 +3,6 @@
     xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
     i18n_domain="collective.blicca.blocktemplates">
 
-  <genericsetup:registerProfile
-      name="1004"
-      title="collective.blicca.blocktemplates: upgrade to 1004"
-      directory="1004"
-      provides="Products.GenericSetup.interfaces.EXTENSION"
-      />
-
   <genericsetup:upgradeSteps
       source="1003"
       destination="1004"
@@ -17,13 +10,8 @@
 
     <genericsetup:upgradeStep
         title="Move composite blocks into container blocks"
-        description="A custom upgrade step"
+        description="Stored composite blocks hold their blocks as editable children of the page."
         handler=".v1004.upgrade"
-        />
-
-    <genericsetup:upgradeDepends
-        title="Apply profile version 1004"
-        import_profile="collective.blicca.blocktemplates.upgrades:1004"
         />
 
   </genericsetup:upgradeSteps>
