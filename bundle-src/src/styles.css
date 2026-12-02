@@ -16,6 +16,13 @@
 
 /* Canvas only from here on: the picker, the bar and the typed-in-place text. */
 .compositeblock-picker,
+.compositeblock-child-label {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
 .compositeblock-bar {
   font-size: 0.875rem;
   line-height: 1.4;

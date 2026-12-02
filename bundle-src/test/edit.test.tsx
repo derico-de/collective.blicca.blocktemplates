@@ -2,9 +2,10 @@ import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import config from '@plone/registry';
 
-import { fromTemplate, type TemplateRecord } from '../src/compositeblock/data';
+import { fromTemplate, type CompositeBlockData, type TemplateRecord } from '../src/compositeblock/data';
 import CompositeBlockEdit from '../src/compositeblock/CompositeBlockEdit';
 import CompositeBlockView from '../src/compositeblock/CompositeBlockView';
+import CompositeBlockSchema from '../src/compositeblock/schema';
 import { installUpstreamRegistry } from './upstream-registry';
 
 beforeAll(() => {
@@ -132,6 +133,26 @@ describe('a copied block', () => {
     const { getByText } = render(<CompositeBlockEdit block="b1" data={data} selected />);
     fireEvent.click(getByText('Reset to template'));
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe('the copied Plone blocks on the canvas', () => {
+  const teaser = (id: string) => ({ type: 'ploneBlock', '@type': 'teaser', id, href: [], children: [{ text: '' }] });
+  const data: CompositeBlockData = {
+    template: { id: 't', title: 'T', UID: 'u' },
+    blocks: { main: { '@type': 'plate', value: [HEADING, teaser('t1'), teaser('t2')] } },
+  };
+  const labelsIn = (container: HTMLElement) =>
+    [...container.querySelectorAll('.compositeblock-child-label')].map((label) => label.textContent);
+
+  it('carry the name of their sidebar fieldset, so an empty one can be found', () => {
+    const { container } = render(<CompositeBlockEdit block="b1" data={data} />);
+    const fieldsets = CompositeBlockSchema({ formData: data }).fieldsets.slice(1).map((fieldset) => fieldset.title);
+    expect(labelsIn(container)).toEqual(fieldsets);
+  });
+
+  it('carry no name in the view', () => {
+    expect(labelsIn(render(<CompositeBlockView data={data} />).container)).toEqual([]);
   });
 });
 

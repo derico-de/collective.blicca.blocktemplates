@@ -8,6 +8,7 @@ import config from '@plone/registry';
 import { getStyleFieldDefinitionsFromRegistry } from '@plone/helpers';
 
 import { COMPOSITE_BLOCK_TYPE, childBlocks, nodesOf, type CompositeBlockData, type PlateNode } from './data';
+import { childBlockLabels } from './labels';
 import { translate } from '../i18n';
 
 // The section's look is the composite block's; a copied block keeps its own other settings.
@@ -26,14 +27,12 @@ function blockDataOf(node: PlateNode) {
   return data;
 }
 
-function schemaOf(node: PlateNode): { title: string; schema: Schema } | null {
+function schemaOf(node: PlateNode): Schema | null {
   const entry = (config as any).blocks?.blocksConfig?.[String(node['@type'])];
   if (!entry?.blockSchema) return null;
-  const schema: Schema =
-    typeof entry.blockSchema === 'function'
-      ? entry.blockSchema({ formData: blockDataOf(node), intl })
-      : entry.blockSchema;
-  return { title: typeof entry.title === 'string' ? entry.title : String(node['@type']), schema };
+  return typeof entry.blockSchema === 'function'
+    ? entry.blockSchema({ formData: blockDataOf(node), intl })
+    : entry.blockSchema;
 }
 
 function hasThemes(data: CompositeBlockData) {
@@ -65,25 +64,18 @@ export function CompositeBlockSchema({ formData = {} }: { formData?: CompositeBl
   const section = sectionFieldset(formData);
   const fieldsets = [section.fieldset];
   const properties: Record<string, unknown> = { ...section.properties };
-  const seen: Record<string, number> = {};
+  const nodes = nodesOf(formData);
+  const labels = childBlockLabels(nodes);
 
-  for (const { path, node } of childBlocks(nodesOf(formData))) {
+  for (const { path, node } of childBlocks(nodes)) {
     const child = schemaOf(node);
     if (!child) continue;
-    const names = (child.schema.fieldsets ?? [])
+    const names = (child.fieldsets ?? [])
       .flatMap((fieldset) => fieldset.fields ?? [])
-      .filter((name) => !SECTION_STYLE_FIELDS.includes(name) && child.schema.properties?.[name]);
+      .filter((name) => !SECTION_STYLE_FIELDS.includes(name) && child.properties?.[name]);
     if (!names.length) continue;
-    seen[child.title] = (seen[child.title] ?? 0) + 1;
-    fieldsets.push({
-      id: path,
-      title: translate('compositeblock.fieldset.child', {
-        title: child.title,
-        number: String(seen[child.title]),
-      }),
-      fields: names.map((name) => `${path}.${name}`),
-    });
-    for (const name of names) properties[`${path}.${name}`] = child.schema.properties![name];
+    fieldsets.push({ id: path, title: labels[path], fields: names.map((name) => `${path}.${name}`) });
+    for (const name of names) properties[`${path}.${name}`] = child.properties![name];
   }
 
   return {

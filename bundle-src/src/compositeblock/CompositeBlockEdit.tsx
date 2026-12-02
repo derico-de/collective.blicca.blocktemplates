@@ -15,6 +15,7 @@ import {
   type PlateNode,
   type TemplateRecord,
 } from './data';
+import { childBlockLabels } from './labels';
 import Nodes from './Nodes';
 import TemplatePicker from './TemplatePicker';
 import { fetchTemplates } from './templates';
@@ -62,10 +63,11 @@ export function CompositeBlockEdit({ block = '', data = {}, selected, onChangeBl
     return <TemplatePicker onPick={(template) => change(fromTemplate(data, template))} />;
   }
   const onChangeNode = (path: string, node: PlateNode) => change(setPath(data, path, node));
+  const nodes = nodesOf(data);
   return (
     <section className={sectionClass(data)}>
       {selected && <ResetBar data={data} onReset={(template) => change(fromTemplate(data, template))} />}
-      <Nodes nodes={nodesOf(data)} path={REGION_PATH} onChangeNode={onChangeNode} />
+      <Nodes nodes={nodes} path={REGION_PATH} onChangeNode={onChangeNode} labels={childBlockLabels(nodes)} />
     </section>
   );
 }
