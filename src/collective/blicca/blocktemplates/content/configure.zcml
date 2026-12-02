@@ -1,0 +1,12 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:plone="http://namespaces.plone.org/plone"
+    i18n_domain="collective.blicca.blocktemplates">
+
+  <plone:behavior
+      title="ICompositeBlockTemplateFolder"
+      description="Holds the Composite Block Templates authors insert as composite blocks"
+      provides=".composite_block_template_folder.ICompositeBlockTemplateFolder"
+      />
+
+</configure>

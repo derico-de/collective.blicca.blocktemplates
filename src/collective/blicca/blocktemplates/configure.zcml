@@ -32,4 +32,7 @@
       handler="collective.blicca.blocktemplates.setuphandlers.uninstall"
       />
 
+
+  <include package=".content" />
+
 </configure>
