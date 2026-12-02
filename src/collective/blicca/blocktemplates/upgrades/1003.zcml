@@ -1,0 +1,31 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    i18n_domain="collective.blicca.blocktemplates">
+
+  <genericsetup:registerProfile
+      name="1003"
+      title="collective.blicca.blocktemplates: upgrade to 1003"
+      directory="1003"
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      />
+
+  <genericsetup:upgradeSteps
+      source="1002"
+      destination="1003"
+      profile="collective.blicca.blocktemplates:default">
+
+    <genericsetup:upgradeStep
+        title="Add the lead image to the template"
+        description="A custom upgrade step"
+        handler=".v1003.upgrade"
+        />
+
+    <genericsetup:upgradeDepends
+        title="Apply profile version 1003"
+        import_profile="collective.blicca.blocktemplates.upgrades:1003"
+        />
+
+  </genericsetup:upgradeSteps>
+
+</configure>
