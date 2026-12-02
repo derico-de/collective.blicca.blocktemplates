@@ -38,6 +38,7 @@ describe('bundle hygiene', () => {
     ].sort();
     expect(imported).toEqual([
       '@plone/helpers',
+      '@plone/quanta',
       '@plone/registry',
       'react',
       'react-i18next',

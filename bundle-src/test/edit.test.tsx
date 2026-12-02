@@ -1,5 +1,6 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import config from '@plone/registry';
 
 import { fromTemplate, type CompositeBlockData, type TemplateRecord } from '../src/compositeblock/data';
@@ -37,13 +38,14 @@ function serve(items: TemplateRecord[]) {
 }
 
 describe('a new block', () => {
-  it('asks the site for its templates and copies the one picked', async () => {
+  const dialog = () => screen.findByRole('dialog');
+  const card = async (title: string) => within(await dialog()).findByRole('row', { name: new RegExp(title) });
+
+  it('opens the template dialog once selected and copies the template picked', async () => {
     const fetchMock = serve([TEMPLATE, EMPTY]);
     const onChangeBlock = vi.fn();
-    const { findByText } = render(
-      <CompositeBlockEdit block="b1" data={{ blockWidth: 'layout' }} onChangeBlock={onChangeBlock} />,
-    );
-    fireEvent.click(await findByText('Gallery reference list'));
+    render(<CompositeBlockEdit block="b1" data={{ blockWidth: 'layout' }} selected onChangeBlock={onChangeBlock} />);
+    await userEvent.click(await card('Gallery reference list'));
     expect(fetchMock).toHaveBeenCalledWith(
       'http://site/Plone/@composite-block-templates',
       expect.objectContaining({ credentials: 'same-origin' }),
@@ -52,30 +54,81 @@ describe('a new block', () => {
     expect(id).toBe('b1');
     expect(data.blockWidth).toBe('layout');
     expect(data.template.UID).toBe('u-gallery');
-    expect(data.blocks.main.value.map((node: any) => node.children)).toEqual([
-      HEADING.children,
-      BOLD.children,
-    ]);
+    expect(data.blocks.main.value.map((node: any) => node.children)).toEqual([HEADING.children, BOLD.children]);
+  });
+
+  it('keeps the dialog closed until selected, and one button opens it', async () => {
+    serve([TEMPLATE]);
+    render(<CompositeBlockEdit block="b1" />);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'Choose template' }));
+    expect(await dialog()).toBeTruthy();
+  });
+
+  it('stays closed while the block stays selected, and opens again on the next selection', async () => {
+    serve([TEMPLATE]);
+    const { rerender } = render(<CompositeBlockEdit block="b1" selected />);
+    await userEvent.click(within(await dialog()).getByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    rerender(<CompositeBlockEdit block="b1" selected data={{}} />);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    rerender(<CompositeBlockEdit block="b1" />);
+    rerender(<CompositeBlockEdit block="b1" selected />);
+    expect(await dialog()).toBeTruthy();
+  });
+
+  it('shows each template with its image, or the block icon without one', async () => {
+    serve([{ ...TEMPLATE, image: 'http://site/Plone/block-templates/gallery-ref-list/@@images/image/preview' }, EMPTY]);
+    render(<CompositeBlockEdit block="b1" selected />);
+    const withImage = await card('Gallery reference list');
+    expect(withImage.querySelector('img')?.getAttribute('src')).toBe(
+      'http://site/Plone/block-templates/gallery-ref-list/@@images/image/preview',
+    );
+    expect((await card('Empty')).querySelector('img')).toBeNull();
+    expect((await card('Empty')).querySelector('svg')).toBeTruthy();
+  });
+
+  it('finds templates by title and description', async () => {
+    serve([TEMPLATE, { ...EMPTY, UID: 'u-cta', id: 'cta', title: 'Call to action', description: 'A button band', value: [HEADING] }]);
+    render(<CompositeBlockEdit block="b1" selected />);
+    await card('Call to action');
+    await userEvent.type(within(await dialog()).getByRole('searchbox'), 'band');
+    await waitFor(() => expect(within(screen.getByRole('dialog')).queryAllByRole('row')).toHaveLength(1));
+    expect(await card('Call to action')).toBeTruthy();
+  });
+
+  it('opens again with an empty search', async () => {
+    serve([TEMPLATE]);
+    render(<CompositeBlockEdit block="b1" selected />);
+    await userEvent.type(within(await dialog()).getByRole('searchbox'), 'band');
+    await userEvent.click(within(await dialog()).getByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    await userEvent.click(screen.getByRole('button', { name: 'Choose template' }));
+    expect((within(await dialog()).getByRole('searchbox') as HTMLInputElement).value).toBe('');
   });
 
   it('offers a template without blocks, but not for picking', async () => {
     serve([EMPTY]);
-    const { findByText } = render(<CompositeBlockEdit block="b1" />);
-    expect((await findByText('Empty')).closest('button')).toHaveProperty('disabled', true);
+    const onChangeBlock = vi.fn();
+    render(<CompositeBlockEdit block="b1" selected onChangeBlock={onChangeBlock} />);
+    const empty = await card('Empty');
+    expect(empty.getAttribute('aria-disabled')).toBe('true');
+    await userEvent.click(empty);
+    expect(onChangeBlock).not.toHaveBeenCalled();
   });
 
   it('points to the template folder while there is no template', async () => {
     serve([]);
-    const { findByText } = render(<CompositeBlockEdit block="b1" />);
-    expect((await findByText('Add one in Block Templates')).getAttribute('href')).toBe(
+    render(<CompositeBlockEdit block="b1" selected />);
+    expect((await within(await dialog()).findByText('Add one in Block Templates')).getAttribute('href')).toBe(
       'http://site/Plone/block-templates',
     );
   });
 
   it('says so when the templates cannot be loaded', async () => {
     vi.stubGlobal('fetch', async () => ({ ok: false, status: 500, json: async () => null }));
-    const { findByText } = render(<CompositeBlockEdit block="b1" />);
-    expect(await findByText(/could not be loaded/)).toBeTruthy();
+    render(<CompositeBlockEdit block="b1" selected />);
+    expect(await within(await dialog()).findByText(/could not be loaded/)).toBeTruthy();
   });
 });
 

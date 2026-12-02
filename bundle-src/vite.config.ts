@@ -18,6 +18,7 @@ const SHARED_MODULES = [
   'platejs',
   '@plone/registry',
   '@plone/helpers',
+  '@plone/quanta',
   'react-i18next',
 ];
 

@@ -22,6 +22,8 @@ export type TemplateRef = { id: string; title: string; UID: string };
 export type TemplateRecord = TemplateRef & {
   '@id': string;
   description?: string;
+  /** The preview scale of the template's lead image, if it has one. */
+  image?: string | null;
   value: PlateNode[];
 };
 

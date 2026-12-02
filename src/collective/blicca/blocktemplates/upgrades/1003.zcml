@@ -1,0 +1,19 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    i18n_domain="collective.blicca.blocktemplates">
+
+  <genericsetup:upgradeSteps
+      source="1002"
+      destination="1003"
+      profile="collective.blicca.blocktemplates:default">
+
+    <genericsetup:upgradeStep
+        title="Add the lead image to the template"
+        description="Enable plone.leadimage on Composite Block Template, for the template chooser."
+        handler=".v1003.upgrade"
+        />
+
+  </genericsetup:upgradeSteps>
+
+</configure>

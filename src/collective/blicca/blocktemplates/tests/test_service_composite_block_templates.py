@@ -1,5 +1,8 @@
 """GET @composite-block-templates lists the templates with their blocks."""
+import base64
+
 import pytest
+from plone.namedfile.file import NamedBlobImage
 from plone import api
 from plone.app.testing import logout
 from plone.app.testing import setRoles
@@ -18,6 +21,9 @@ def region(*nodes):
 TITLE = {"type": "title", "id": "t1", "children": [{"text": "Gallery reference list"}]}
 HEADING = {"type": "h3", "id": "h1", "children": [{"text": "Our partners"}]}
 TEXT = {"type": "p", "id": "p1", "children": [{"text": "A few words."}]}
+PNG = base64.b64decode(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP8//8/AwAI/AL+p5qgoAAAAABJRU5ErkJggg=="
+)
 
 
 @pytest.fixture
@@ -68,3 +74,16 @@ def test_anonymous_sees_no_private_template(portal, integration):
     add_template(portal, "gallery-ref-list", region(HEADING))
     logout()
     assert reply(portal, integration)["items"] == []
+
+
+def test_a_template_with_a_lead_image_shows_its_preview(portal, integration):
+    template = add_template(portal, "gallery-ref-list", region(HEADING))
+    template.image = NamedBlobImage(data=PNG, filename="gallery.png")
+    (item,) = reply(portal, integration)["items"]
+    assert item["image"] == f"{template.absolute_url()}/@@images/image/preview"
+
+
+def test_a_template_without_a_lead_image_has_none(portal, integration):
+    add_template(portal, "gallery-ref-list", region(HEADING))
+    (item,) = reply(portal, integration)["items"]
+    assert item["image"] is None
