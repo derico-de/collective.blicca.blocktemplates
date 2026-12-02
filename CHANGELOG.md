@@ -20,3 +20,6 @@
   section's blocks are blocks of the page, edited in place with the editor's
   own tools, formatted text included. Synced sections show theirs locked.
   Upgrade step 1004 moves stored composite blocks to the new shape.
+- List the templates in the template folder like a normal folder, synced
+  ones marked "Synced". The stock listing left them out: they are kept out
+  of site search.

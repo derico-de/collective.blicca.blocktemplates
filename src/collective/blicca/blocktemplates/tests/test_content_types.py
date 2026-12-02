@@ -91,6 +91,7 @@ def test_install_lists_both_types(portal, record):
         ("Composite Block Template", "Kompositblock-Vorlage"),
         ("Composite Block Template Folder", "Ordner für Kompositblock-Vorlagen"),
         ("Keep pages in sync", "Seiten synchron halten"),
+        ("Synced", "Synchron"),
     ],
 )
 def test_type_titles_are_translated(portal, msgid, german):

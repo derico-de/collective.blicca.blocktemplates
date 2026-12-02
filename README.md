@@ -97,7 +97,8 @@ Limits:
 ## Synced templates
 
 Check **Keep pages in sync** on a template's **Content** tab to make it a
-synced template. Its dialog card carries a "Synced" mark.
+synced template. Its dialog card and its entry in the `/block-templates`
+listing carry a "Synced" mark.
 
 - A page shows the template's current blocks, on the published page and in
   the editor. Authors cannot change them there: the editor shows them

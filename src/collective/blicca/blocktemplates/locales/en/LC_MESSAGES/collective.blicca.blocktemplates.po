@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: collective.blicca.blocktemplates\n"
-"POT-Creation-Date: 2026-12-02 20:57+0000\n"
+"POT-Creation-Date: 2026-12-02 23:22+0000\n"
 "PO-Revision-Date: 2026-12-02\n"
 "Last-Translator: Maik Derstappen <md@derico.de>\n"
 "Language-Team: Plone <dev@plone.org>\n"
@@ -48,6 +48,10 @@ msgstr ""
 
 #: ../content/composite_block_template.py:18
 msgid "Pages that use this template show its current blocks and cannot change them. Otherwise each page gets a copy of the blocks to edit."
+msgstr ""
+
+#: ../views/template_folder_listing.pt:24
+msgid "Synced"
 msgstr ""
 
 #: ../configure.zcml:28
