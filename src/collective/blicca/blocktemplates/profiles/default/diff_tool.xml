@@ -4,5 +4,8 @@
     <type portal_type="CompositeBlockTemplateFolder">
       <field name="any" difftype="Compound Diff for Dexterity types"/>
     </type>
+    <type portal_type="CompositeBlockTemplate">
+      <field name="any" difftype="Compound Diff for Dexterity types"/>
+    </type>
   </difftypes>
 </object>

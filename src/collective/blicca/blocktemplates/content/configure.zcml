@@ -9,4 +9,10 @@
       provides=".composite_block_template_folder.ICompositeBlockTemplateFolder"
       />
 
+  <plone:behavior
+      title="ICompositeBlockTemplate"
+      description="A set of blocks with their settings that authors insert as one composite block"
+      provides=".composite_block_template.ICompositeBlockTemplate"
+      />
+
 </configure>

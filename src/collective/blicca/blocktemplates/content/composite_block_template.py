@@ -1,0 +1,67 @@
+"""Composite Block Template content type."""
+from plone.dexterity.content import Item
+from plone.supermodel import model
+from zope.interface import implementer
+
+
+class ICompositeBlockTemplate(model.Schema):
+    """Schema for Composite Block Template content type.
+
+    A set of blocks with their settings that authors insert as one composite block
+    """
+
+    # If you want, you can load an XML model created TTW here and
+    # customize it in Python (the stub ships next to this module):
+    #
+    # model.load("composite_block_template.xml")
+
+    # Add your fields here. Examples:
+    #
+    # from plone.app.textfield import RichText
+    # from plone.namedfile.field import NamedBlobFile
+    # from plone.namedfile.field import NamedBlobImage
+    # from plone.supermodel import directives
+    # from z3c.form.browser.radio import RadioFieldWidget
+    #
+    # directives.fieldset(
+    #     "extra",
+    #     label="Extra",
+    #     fields=["extra_info"],
+    # )
+    #
+    # text = RichText(
+    #     title="Body text",
+    #     required=False,
+    # )
+    #
+    # image = NamedBlobImage(
+    #     title="Lead image",
+    #     required=False,
+    # )
+    #
+    # attachment = NamedBlobFile(
+    #     title="Attachment",
+    #     required=False,
+    # )
+    #
+    # directives.widget(category=RadioFieldWidget)
+    # category = schema.Choice(
+    #     title="Category",
+    #     vocabulary="plone.app.vocabularies.PortalTypes",
+    #     required=False,
+    # )
+    #
+    # url = schema.URI(
+    #     title="URL",
+    #     required=False,
+    # )
+
+    pass
+
+
+@implementer(ICompositeBlockTemplate)
+class CompositeBlockTemplate(Item):
+    """Composite Block Template content class.
+
+    A set of blocks with their settings that authors insert as one composite block
+    """
