@@ -64,6 +64,10 @@ def test_template_is_blocks_enabled(template):
     assert IBlocks.providedBy(template)
 
 
+def test_a_new_template_gives_each_page_a_copy(template):
+    assert template.synced is False
+
+
 def test_template_has_a_lead_image_for_the_template_chooser(template):
     assert ILeadImage.providedBy(template)
 
@@ -86,6 +90,7 @@ def test_install_lists_both_types(portal, record):
     [
         ("Composite Block Template", "Kompositblock-Vorlage"),
         ("Composite Block Template Folder", "Ordner für Kompositblock-Vorlagen"),
+        ("Keep pages in sync", "Seiten synchron halten"),
     ],
 )
 def test_type_titles_are_translated(portal, msgid, german):

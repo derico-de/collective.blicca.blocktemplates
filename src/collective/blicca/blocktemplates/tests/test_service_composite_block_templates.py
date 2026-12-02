@@ -87,3 +87,10 @@ def test_a_template_without_a_lead_image_has_none(portal, integration):
     add_template(portal, "gallery-ref-list", region(HEADING))
     (item,) = reply(portal, integration)["items"]
     assert item["image"] is None
+
+
+def test_a_template_says_whether_pages_stay_in_sync(portal, integration):
+    template = add_template(portal, "partners", region(HEADING))
+    template.synced = True
+    add_template(portal, "team", region(TEXT))
+    assert [item["synced"] for item in reply(portal, integration)["items"]] == [True, False]

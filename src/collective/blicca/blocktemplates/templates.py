@@ -1,5 +1,6 @@
 """The Composite Block Templates as the editor inserts them."""
 from plone import api
+from plone.app.uuid.utils import uuidToObject
 from plone.blicca.auroraeditor import MAIN_REGION
 from plone.blicca.auroraeditor import PLATE_TYPE
 from plone.blicca.auroraeditor.editing import serialize_blocks
@@ -22,6 +23,16 @@ def template_nodes(template):
         for node in serialized.get("value") or []
         if isinstance(node, dict) and node.get("type") not in DOCUMENT_NODE_TYPES
     ]
+
+
+def find_template(uid):
+    # Unrestricted: a page shows a synced template's blocks to visitors who cannot see the template.
+    template = uuidToObject(uid, unrestricted=True) if isinstance(uid, str) else None
+    return template if getattr(template, "portal_type", None) == TEMPLATE_TYPE else None
+
+
+def is_synced(template):
+    return bool(getattr(template, "synced", False))
 
 
 def find_templates():
@@ -48,5 +59,6 @@ def template_record(template):
         "title": template.Title(),
         "description": template.Description(),
         "image": preview_url(template),
+        "synced": is_synced(template),
         "value": template_nodes(template),
     }

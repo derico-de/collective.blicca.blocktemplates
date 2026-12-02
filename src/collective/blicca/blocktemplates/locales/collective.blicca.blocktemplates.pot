@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-02 17:45+0000\n"
+"POT-Creation-Date: 2026-12-02 20:57+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,34 +17,42 @@ msgstr ""
 "Preferred-Encodings: utf-8 latin1\n"
 "Domain: collective.blicca.blocktemplates\n"
 
-#: collective/blicca/blocktemplates/profiles/default/types/CompositeBlockTemplate.xml
+#: ../profiles/default/types/CompositeBlockTemplate.xml
 msgid "A set of blocks with their settings that authors insert as one composite block"
 msgstr ""
 
-#: collective/blicca/blocktemplates/configure.zcml:19
+#: ../configure.zcml:19
 msgid "Collective Blicca Blocktemplates"
 msgstr ""
 
-#: collective/blicca/blocktemplates/configure.zcml:28
+#: ../configure.zcml:28
 msgid "Collective Blicca Blocktemplates (uninstall)"
 msgstr ""
 
-#: collective/blicca/blocktemplates/profiles/default/types/CompositeBlockTemplate.xml
+#: ../profiles/default/types/CompositeBlockTemplate.xml
 msgid "Composite Block Template"
 msgstr ""
 
-#: collective/blicca/blocktemplates/profiles/default/types/CompositeBlockTemplateFolder.xml
+#: ../profiles/default/types/CompositeBlockTemplateFolder.xml
 msgid "Composite Block Template Folder"
 msgstr ""
 
-#: collective/blicca/blocktemplates/configure.zcml:19
+#: ../configure.zcml:19
 msgid "Composite blocks for the Aurora editor, inserted from Composite Block Templates edited as content"
 msgstr ""
 
-#: collective/blicca/blocktemplates/profiles/default/types/CompositeBlockTemplateFolder.xml
+#: ../profiles/default/types/CompositeBlockTemplateFolder.xml
 msgid "Holds the Composite Block Templates authors insert as composite blocks"
 msgstr ""
 
-#: collective/blicca/blocktemplates/configure.zcml:28
+#: ../content/composite_block_template.py:17
+msgid "Keep pages in sync"
+msgstr ""
+
+#: ../content/composite_block_template.py:18
+msgid "Pages that use this template show its current blocks and cannot change them. Otherwise each page gets a copy of the blocks to edit."
+msgstr ""
+
+#: ../configure.zcml:28
 msgid "Uninstalls collective.blicca.blocktemplates"
 msgstr ""
