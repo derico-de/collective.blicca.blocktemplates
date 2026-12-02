@@ -5,6 +5,7 @@ from plone import api
 from plone.app.testing import setRoles
 from plone.app.testing import TEST_USER_ID
 from plone.restapi.behaviors import IBlocks
+from zope.i18n import translate
 
 from collective.blicca.blocktemplates.setuphandlers import ensure_template_folder
 
@@ -73,3 +74,15 @@ def test_install_lists_both_types(portal, record):
     types = api.portal.get_registry_record(record)
     assert "CompositeBlockTemplate" in types
     assert "CompositeBlockTemplateFolder" in types
+
+
+@pytest.mark.parametrize(
+    "msgid, german",
+    [
+        ("Composite Block Template", "Kompositblock-Vorlage"),
+        ("Composite Block Template Folder", "Ordner für Kompositblock-Vorlagen"),
+    ],
+)
+def test_type_titles_are_translated(portal, msgid, german):
+    translated = translate(msgid, domain="collective.blicca.blocktemplates", target_language="de")
+    assert translated == german
