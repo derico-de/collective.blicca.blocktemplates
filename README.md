@@ -17,7 +17,8 @@ Typical uses:
   Aurora editor like any page, in `/block-templates`. Changing a template
   needs no deployment.
 - **One step to insert.** "Block from template" in the editor's block chooser
-  and slash menu lists the templates; the one picked is copied into the page.
+  and slash menu opens a dialog with a card per template, its picture and a
+  search; the one picked is copied into the page.
 - **A copy with a memory.** The copied blocks sit in a section that knows its
   template: **Reset to template** replaces them with the template's current
   blocks, keeping the section's own look.
@@ -61,6 +62,9 @@ stay.
 2. The Aurora editor opens. Add the blocks the section consists of and set
    them up the way a new section should start.
 3. Save.
+4. Optionally give the template a picture on the **Content** tab, as its lead
+   image. The template dialog shows it on the template's card; without one,
+   the card shows the block's icon.
 
 Templates follow the site's workflow. In a private state they are visible to
 editors only, and that is enough for authors with editing rights to insert them.
@@ -68,8 +72,11 @@ editors only, and that is enough for authors with editing rights to insert them.
 ## Using a template
 
 1. In a page, open the block chooser or type `/templ` and pick
-   **Block from template**.
-2. Pick a template. Templates without blocks are listed, but cannot be picked.
+   **Block from template**. The template dialog opens.
+2. Pick a template, or search for one by its title and description.
+   Templates without blocks are listed, but cannot be picked. A block closed
+   without a template keeps a **Choose template** button that opens the
+   dialog again.
 3. Type the words in place and set up the copied blocks in the sidebar. The
    sidebar's first fieldset holds the section's width and theme, and the
    editor's Style control applies to the whole section.

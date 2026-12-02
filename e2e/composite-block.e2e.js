@@ -1,7 +1,9 @@
 /* E2E: a composite block from the slash menu to the published page.
  *
- *  1. "Block from template" in the slash menu opens the template picker; the
- *     template picked is copied into a section named after it.
+ *  1. "Block from template" in the slash menu opens the template dialog: the
+ *     editor's own dialog, styled, with each template's image. Typing goes
+ *     into its search, Escape empties it and then closes the dialog, and the
+ *     block's one button opens it again. The template picked is copied into a section named after it.
  *  2. Each copied Plone block carries its sidebar name on the canvas.
  *  3. Words typed in place and a field changed in the sidebar both stay:
  *     the sidebar once wrote its stale copy back over the typed words.
@@ -32,6 +34,12 @@ const FOLDER_ID = 'compositeblock-e2e';
 const PAGE_ID = 'page';
 const SECTION = `[data-slate-editor] section.compositeblock.compositeblock-${TEMPLATE_ID}`;
 const SIDEBAR = '#sidebar';
+
+// 1x1 transparent PNG
+const PNG_B64 =
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP8//8/AwAI/AL+p5qgoAAAAABJRU5ErkJggg==';
+const DIALOG = '[role="dialog"]';
+const CARD = `${DIALOG} [role="row"]`;
 
 const node = (type, text) => ({ type, children: [{ text }] });
 const TEMPLATE_VALUE = [
@@ -85,6 +93,8 @@ run('composite-block', async (page) => {
     '@type': 'CompositeBlockTemplate',
     id: TEMPLATE_ID,
     title: 'Composite e2e',
+    description: 'Heading, text and a teaser',
+    image: { data: PNG_B64, encoding: 'base64', filename: 'preview.png', 'content-type': 'image/png' },
     blocks: { main: { '@type': 'plate', value: TEMPLATE_VALUE } },
     blocks_layout: { items: [] },
   });
@@ -105,15 +115,37 @@ run('composite-block', async (page) => {
   await login(page);
   await openEditor(page, `${FOLDER_ID}/${PAGE_ID}`);
 
-  // -- 1. the picker -----------------------------------------------------------
+  // -- 1. the dialog ----------------------------------------------------------
   await caretAtTheEnd(page, 'Start here.');
   await page.keyboard.press('Enter');
   await page.keyboard.type('/templ', { delay: 50 });
   await page.getByRole('option', { name: /Block from template/ }).first().waitFor({ timeout: 10000 });
   await page.keyboard.press('Enter');
-  const pick = page.locator('.compositeblock-picker-item', { hasText: 'Composite e2e' });
+  const pick = page.locator(CARD, { hasText: 'Composite e2e' });
   await pick.waitFor({ timeout: 15000 });
-  await shoot(page, '1-picker');
+  expectEqual(
+    await pick.locator('img').evaluate((image) => new URL(image.src).pathname.endsWith('/@@images/image/preview')),
+    true,
+    'dialog: the card shows the template image',
+  );
+  const modal = page.locator(DIALOG).locator('xpath=..');
+  expectEqual(
+    await modal.evaluate((element) => getComputedStyle(element).backgroundColor !== 'rgba(0, 0, 0, 0)'),
+    true,
+    'dialog: the editor styles it',
+  );
+  await page.keyboard.type('nothing like it', { delay: 20 });
+  await page.locator(DIALOG).getByText(/No template matches/).waitFor({ timeout: 5000 });
+  console.log('ok: dialog: typing goes into its search');
+  await page.keyboard.press('Escape');
+  await pick.waitFor({ timeout: 5000 });
+  console.log('ok: dialog: Escape empties the search first');
+  await shoot(page, '1-dialog');
+  await page.keyboard.press('Escape');
+  await page.locator(DIALOG).waitFor({ state: 'detached', timeout: 5000 });
+  await page.getByRole('button', { name: 'Choose template' }).click();
+  await pick.waitFor({ timeout: 15000 });
+  console.log('ok: dialog: the block button opens it again');
   await pick.click();
   await page.locator(SECTION).waitFor({ timeout: 10000 });
   const heading = page.locator(`${SECTION} textarea`).first();

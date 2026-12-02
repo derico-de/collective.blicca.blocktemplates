@@ -10,3 +10,6 @@
   copies a template's blocks into a section named after the template, with
   in-place text, each copied block's settings in the sidebar, and a reset to
   the template.
+- Choose the template in a dialog with a card per template, showing the
+  template's lead image, and a search. Templates get the lead image behavior
+  (upgrade step 1003).

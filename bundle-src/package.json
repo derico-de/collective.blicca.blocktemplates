@@ -27,6 +27,7 @@
   },
   "peerDependencies": {
     "@plone/helpers": "^2.0.0-alpha.7",
+    "@plone/quanta": "^1.0.0-alpha.6",
     "@plone/registry": "^4.0.0-alpha.1",
     "react": "^18 || ^19",
     "react-i18next": "^15.0.0"
@@ -41,6 +42,7 @@
     "@plone/registry": "4.0.0-alpha.9",
     "@plone/theming": "1.0.0-alpha.10",
     "@testing-library/react": "^16.1.0",
+    "@testing-library/user-event": "^14.6.13",
     "@types/node": "^26.4.0",
     "@types/react": "^19.0.0",
     "eslint": "^10.15.0",

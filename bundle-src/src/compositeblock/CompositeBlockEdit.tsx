@@ -73,7 +73,7 @@ export function CompositeBlockEdit({ block = '', data = {}, selected, onChangeBl
   const change = (next: CompositeBlockData) => onChangeBlock?.(block, next);
 
   if (!data.template) {
-    return <TemplatePicker onPick={(template) => change(fromTemplate(data, template))} />;
+    return <TemplatePicker selected={selected} onPick={(template) => change(fromTemplate(data, template))} />;
   }
   const onChangeNode = (path: string, node: PlateNode) => change(setPath(data, path, node));
   const nodes = nodesOf(data);

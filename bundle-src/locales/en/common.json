@@ -17,12 +17,16 @@
       "unknown_block": "The block type {{type}} is not available in this editor."
     },
     "picker": {
-      "title": "Choose a template for this block",
+      "title": "Choose a template",
       "loading": "Loading the templates …",
       "failed": "The templates could not be loaded. Reload the page to try again.",
       "none": "There are no Composite Block Templates yet.",
       "folder": "Add one in Block Templates",
-      "empty": "This template has no blocks yet."
+      "empty": "This template has no blocks yet.",
+      "choose": "Choose template",
+      "search": "Search templates",
+      "close": "Close",
+      "nomatch": "No template matches “{{query}}”."
     },
     "reset": {
       "button": "Reset to template",

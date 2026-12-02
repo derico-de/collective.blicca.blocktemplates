@@ -17,12 +17,16 @@
       "unknown_block": "Der Blocktyp {{type}} ist in diesem Editor nicht verfügbar."
     },
     "picker": {
-      "title": "Vorlage für diesen Block wählen",
+      "title": "Vorlage wählen",
       "loading": "Vorlagen werden geladen …",
       "failed": "Die Vorlagen konnten nicht geladen werden. Laden Sie die Seite neu, um es erneut zu versuchen.",
       "none": "Es gibt noch keine Kompositblock-Vorlagen.",
       "folder": "Eine in Blockvorlagen anlegen",
-      "empty": "Diese Vorlage enthält noch keine Blöcke."
+      "empty": "Diese Vorlage enthält noch keine Blöcke.",
+      "choose": "Vorlage wählen",
+      "search": "Vorlagen durchsuchen",
+      "close": "Schließen",
+      "nomatch": "Keine Vorlage passt zu „{{query}}“."
     },
     "reset": {
       "button": "Auf Vorlage zurücksetzen",
