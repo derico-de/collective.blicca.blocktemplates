@@ -18,12 +18,11 @@ class TestSetup:
         assert installer.is_product_installed("collective.blicca.blocktemplates")
 
     def test_browserlayer(self):
-        """Test browserlayer is registered."""
-        # Add an actual browserlayer check if your addon registers one, e.g.:
-        # from plone.browserlayer import utils
-        # from collective.blicca.blocktemplates.interfaces import ICollectiveBliccaBlocktemplatesLayer
-        # assert ICollectiveBliccaBlocktemplatesLayer in utils.registered_layers()
-        assert True
+        from plone.browserlayer import utils
+
+        from collective.blicca.blocktemplates.interfaces import ICollectiveBliccaBlocktemplatesLayer
+
+        assert ICollectiveBliccaBlocktemplatesLayer in utils.registered_layers()
 
 
 class TestUninstall:
