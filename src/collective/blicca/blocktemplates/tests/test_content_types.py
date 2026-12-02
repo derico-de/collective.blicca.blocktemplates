@@ -4,6 +4,7 @@ from Acquisition import aq_base
 from plone import api
 from plone.app.testing import setRoles
 from plone.app.testing import TEST_USER_ID
+from plone.app.contenttypes.behaviors.leadimage import ILeadImage
 from plone.restapi.behaviors import IBlocks
 from zope.i18n import translate
 
@@ -61,6 +62,10 @@ def test_neither_type_is_addable_elsewhere(portal):
 
 def test_template_is_blocks_enabled(template):
     assert IBlocks.providedBy(template)
+
+
+def test_template_has_a_lead_image_for_the_template_chooser(template):
+    assert ILeadImage.providedBy(template)
 
 
 def test_template_view_renders_its_blocks(template):

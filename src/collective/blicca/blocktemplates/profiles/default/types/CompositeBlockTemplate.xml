@@ -35,6 +35,7 @@
     <element value="plone.locking"/>
     <element value="plone.versioning"/>
     <element value="volto.blocks"/>
+    <element value="plone.leadimage"/>
   </property>
 
   <alias from="(Default)" to="(dynamic view)"/>
