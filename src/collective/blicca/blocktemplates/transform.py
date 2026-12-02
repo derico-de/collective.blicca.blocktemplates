@@ -1,7 +1,5 @@
 """The composite block's serialization: a synced template's blocks come live from the template."""
 from plone.base.interfaces import IPloneSiteRoot
-from plone.blicca.auroraeditor import MAIN_REGION
-from plone.blicca.auroraeditor import PLATE_TYPE
 from plone.restapi.behaviors import IBlocks
 from plone.restapi.interfaces import IBlockFieldDeserializationTransformer
 from plone.restapi.interfaces import IBlockFieldSerializationTransformer
@@ -17,6 +15,8 @@ from collective.blicca.blocktemplates.templates import template_nodes
 
 COMPOSITE_BLOCK_TYPE = "plone-collective.compositeblock"
 SERVING_KEY = "collective.blicca.blocktemplates.serving"
+# What a synced block stores in place of the template's blocks.
+EMPTY_CHILDREN = [{"type": "p", "children": [{"text": ""}]}]
 
 
 def template_of(value):
@@ -30,7 +30,22 @@ def with_template_ref(value, template):
         "title": template.Title(),
         "synced": is_synced(template),
     }
-    return {**value, "template": ref}
+    value = {**value, "template": ref}
+    if ref["synced"]:
+        value["locked"] = True
+    else:
+        value.pop("locked", None)
+    return value
+
+
+def is_empty_paragraph(node):
+    leaves = node.get("children") or []
+    return node.get("type") == "p" and all(set(leaf) == {"text"} and not leaf["text"].strip() for leaf in leaves)
+
+
+def has_own_blocks(value):
+    children = [child for child in value.get("children") or [] if isinstance(child, dict)]
+    return not all(is_empty_paragraph(child) for child in children)
 
 
 class CompositeBlockSerializerBase:
@@ -49,8 +64,7 @@ class CompositeBlockSerializerBase:
             return value
         value = with_template_ref(value, template)
         value["template"]["@id"] = template.absolute_url()
-        has_blocks = bool(((value.get("blocks") or {}).get(MAIN_REGION) or {}).get("value"))
-        if has_blocks and not is_synced(template):
+        if has_own_blocks(value) and not is_synced(template):
             return value
         # A template holding a synced block of itself would serve itself forever.
         serving = IAnnotations(self.request).setdefault(SERVING_KEY, set())
@@ -62,7 +76,8 @@ class CompositeBlockSerializerBase:
             nodes = template_nodes(template)
         finally:
             serving.discard(uid)
-        value["blocks"] = {MAIN_REGION: {"@type": PLATE_TYPE, "value": nodes}}
+        if nodes:
+            value["children"] = nodes
         return value
 
 
@@ -94,7 +109,7 @@ class CompositeBlockDeserializerBase:
             return value
         value = with_template_ref(value, template)
         if is_synced(template):
-            value.pop("blocks", None)
+            value["children"] = EMPTY_CHILDREN
         return value
 
 

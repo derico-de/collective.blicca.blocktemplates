@@ -1,4 +1,4 @@
-"""A synced template: pages show its current blocks and cannot keep a copy of their own."""
+"""A composite block holds blocks of the page; a synced template's come live from the template."""
 import pytest
 from plone import api
 from plone.app.testing import logout
@@ -52,9 +52,12 @@ def page(portal):
     return page
 
 
-def composite(template, **data):
+EMPTY = [{"type": "p", "children": [{"text": ""}]}]
+
+
+def composite(template, children=None, **data):
     ref = {"UID": template.UID(), "id": template.getId(), "title": template.Title()}
-    return {"type": "ploneBlock", "@type": COMPOSITE, "id": "c1", "template": ref, "children": [{"text": ""}], **data}
+    return {"type": "ploneContainer", "@type": COMPOSITE, "id": "c1", "template": ref, "children": children or EMPTY, **data}
 
 
 def served(page, node):
@@ -68,39 +71,49 @@ def stored(page, node):
 
 
 def words(node):
-    return [child["children"][0]["text"] for child in node["blocks"]["main"]["value"]]
+    return [child["children"][0]["text"] for child in node["children"]]
 
 
 def test_a_page_shows_the_synced_template_blocks(page, template):
     node = served(page, composite(template))
     assert words(node) == ["Our partners"]
+    assert node["locked"] is True
     assert node["template"]["synced"] is True
     assert node["template"]["@id"] == template.absolute_url()
 
 
 def test_a_page_shows_the_template_as_it_is_now(page, template):
-    stale = composite(template, blocks=region(text("h3", "What the page typed", "h1")))
+    stale = composite(template, [text("h3", "What the page typed", "h1")])
     template.blocks = region(text("h3", "Our friends", "h1"))
     assert words(served(page, stale)) == ["Our friends"]
 
 
 def test_saving_drops_the_page_copy_of_a_synced_template(page, template):
-    node = stored(page, composite(template, blocks=region(text("h3", "What the page typed", "h1"))))
-    assert "blocks" not in node
+    node = stored(page, composite(template, [text("h3", "What the page typed", "h1")]))
+    assert node["children"] == EMPTY
+    assert node["locked"] is True
     assert node["template"]["synced"] is True
 
 
 def test_a_copied_template_leaves_the_page_its_own_blocks(page, template):
     template.synced = False
-    own = composite(template, blocks=region(text("h3", "What the page typed", "h1")))
+    own = composite(template, [text("h3", "What the page typed", "h1")], locked=True)
     assert words(served(page, own)) == ["What the page typed"]
     assert words(stored(page, own)) == ["What the page typed"]
     assert served(page, own)["template"]["synced"] is False
+    assert "locked" not in served(page, own)
+    assert "locked" not in stored(page, own)
 
 
 def test_a_block_whose_template_is_no_longer_synced_starts_from_its_blocks(page, template):
     template.synced = False
     assert words(served(page, composite(template))) == ["Our partners"]
+
+
+def test_a_new_block_starts_from_the_template_whatever_its_empty_paragraph_carries(page, template):
+    template.synced = False
+    stub = [{"type": "p", "id": "x1", "blockWidth": "narrow", "children": [{"text": ""}]}]
+    assert words(served(page, composite(template, stub))) == ["Our partners"]
 
 
 def test_a_visitor_sees_the_blocks_of_a_private_synced_template(page, template):
@@ -111,17 +124,24 @@ def test_a_visitor_sees_the_blocks_of_a_private_synced_template(page, template):
 def test_a_template_that_contains_itself_shows_itself_once(page, template):
     template.blocks = region(text("h3", "Our partners", "h1"), composite(template))
     node = served(page, composite(template))
-    nested = node["blocks"]["main"]["value"][1]
-    assert "blocks" not in nested
+    nested = node["children"][1]
+    assert nested["children"] == EMPTY
 
 
 def test_a_block_of_a_deleted_template_keeps_what_it_has(page, template):
-    node = composite(template)
+    node = composite(template, [text("h3", "Kept", "h1")])
     api.content.delete(template)
-    assert "blocks" not in served(page, node)
+    assert words(served(page, node)) == ["Kept"]
 
 
 def test_the_published_page_renders_the_template_blocks(page, template, integration):
     html = render_blocks(page, integration["request"], region(composite(template)))
     assert '<section class="compositeblock compositeblock-partners">' in html
     assert "Our partners" in html
+
+
+def test_a_reference_list_in_the_template_is_resolved_for_the_page(page, template):
+    teaser = {"type": "ploneBlock", "@type": "teaser", "id": "t1", "href": [], "children": [{"text": ""}]}
+    template.blocks = region(text("h3", "Our partners", "h1"), teaser)
+    node = served(page, composite(template))
+    assert [child.get("@type") for child in node["children"]] == [None, "teaser"]
