@@ -18,8 +18,9 @@
     <element value="CompositeBlockTemplate"/>
   </property>
   <property name="allow_discussion">False</property>
-  <property name="default_view">listing_view</property>
+  <property name="default_view">tabular_view</property>
   <property name="view_methods">
+    <element value="tabular_view"/>
     <element value="listing_view"/>
   </property>
   <property name="default_view_fallback">False</property>

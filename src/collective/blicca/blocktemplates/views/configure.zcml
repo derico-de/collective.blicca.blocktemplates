@@ -21,4 +21,12 @@
       layer="collective.blicca.blocktemplates.interfaces.ICollectiveBliccaBlocktemplatesLayer"
       />
 
+  <browser:page
+      name="tabular_view"
+      for="collective.blicca.blocktemplates.content.composite_block_template_folder.ICompositeBlockTemplateFolder"
+      class=".template_folder_listing.TemplateFolderTable"
+      permission="zope2.View"
+      layer="collective.blicca.blocktemplates.interfaces.ICollectiveBliccaBlocktemplatesLayer"
+      />
+
 </configure>

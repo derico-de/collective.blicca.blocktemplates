@@ -52,7 +52,9 @@ panel, or apply the `collective.blicca.blocktemplates:default` profile.
 
 Installing creates the folder `/block-templates` (a Composite Block Template
 Folder, titled "Block Templates"). It is the only place a Composite Block
-Template can be added, and no other folder of that type can be added.
+Template can be added, and no other folder of that type can be added. It
+lists its templates in a table, like Plone's tabular view, with a **Synced**
+column.
 
 Uninstalling takes both types out of the `plone.displayed_types` and
 `plone.types_not_searched` lists. The folder and its templates are content and
@@ -97,8 +99,8 @@ Limits:
 ## Synced templates
 
 Check **Keep pages in sync** on a template's **Content** tab to make it a
-synced template. Its dialog card and its entry in the `/block-templates`
-listing carry a "Synced" mark.
+synced template. Its dialog card carries a "Synced" mark, and the
+`/block-templates` table says "Yes" in its **Synced** column.
 
 - A page shows the template's current blocks, on the published page and in
   the editor. Authors cannot change them there: the editor shows them
