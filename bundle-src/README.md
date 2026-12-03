@@ -18,13 +18,11 @@ and commit the result whenever `src/` changes.
 
 ## Layout
 
-- `src/index.tsx`: the block entry.
-- `src/compositeblock/data.ts`: the stored block, the copy of a template and the paths into it.
+- `src/index.tsx`: the block entry, a container block of the editor (contract §1.16).
+- `src/compositeblock/data.ts`: the stored block and what picking a template makes of it.
 - `src/compositeblock/templates.ts`: loads the templates from `@composite-block-templates`.
-- `src/compositeblock/schema.ts`: the sidebar form; the copied blocks' fields are
-  their own, addressed by path into the copy.
-- `src/compositeblock/CompositeBlockEdit.tsx`: the canvas, with the picker and the reset bar.
+- `src/compositeblock/schema.ts`: the sidebar form, the section's look.
+- `src/compositeblock/CompositeBlockEdit.tsx`: the chrome around the section's blocks: the picker and the bar.
 - `src/compositeblock/TemplateDialog.tsx`: the template dialog, from the editor's shared `@plone/quanta` parts.
-- `src/compositeblock/Nodes.tsx`: draws the copied nodes on the canvas and in Aurora's view.
 - `src/compositeblock/CompositeBlockView.tsx`: the public rendering in Aurora proper.
 - `src/styles.css`: the one stylesheet, scope-wrapped by the build.

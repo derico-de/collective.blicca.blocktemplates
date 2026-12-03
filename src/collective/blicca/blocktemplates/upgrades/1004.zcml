@@ -1,0 +1,19 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    i18n_domain="collective.blicca.blocktemplates">
+
+  <genericsetup:upgradeSteps
+      source="1003"
+      destination="1004"
+      profile="collective.blicca.blocktemplates:default">
+
+    <genericsetup:upgradeStep
+        title="Move composite blocks into container blocks"
+        description="Stored composite blocks hold their blocks as editable children of the page."
+        handler=".v1004.upgrade"
+        />
+
+  </genericsetup:upgradeSteps>
+
+</configure>

@@ -1,11 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  childBlocks,
   classModifier,
   fromTemplate,
-  plainTextOf,
-  setPath,
   withFreshIds,
   type TemplateRecord,
 } from '../src/compositeblock/data';
@@ -26,18 +23,21 @@ const TEMPLATE: TemplateRecord = {
   value: [HEADING, COLUMNS],
 };
 
-describe('a copy of a template', () => {
-  it('records the template and holds its nodes as its own region', () => {
-    const data = fromTemplate({ blockWidth: 'layout' }, TEMPLATE);
-    expect(data.blockWidth).toBe('layout');
-    expect(data.template).toEqual({ id: 'gallery-ref-list', title: 'Gallery reference list', UID: 'u-template' });
-    expect(data.blocks?.main?.['@type']).toBe('plate');
-    expect(data.blocks?.main?.value[0].children).toEqual(HEADING.children);
+describe('a picked template', () => {
+  it('names the template in the data and gives the blocks as children', () => {
+    const { data, children } = fromTemplate({ blockWidth: 'layout' }, TEMPLATE);
+    expect(data).toEqual({ blockWidth: 'layout', template: { id: 'gallery-ref-list', title: 'Gallery reference list', UID: 'u-template' } });
+    expect(children[0].children).toEqual(HEADING.children);
   });
 
-  it('marks a synced template in the reference, with its address', () => {
-    const data = fromTemplate({}, { ...TEMPLATE, synced: true });
+  it('locks a synced template, and says where to edit it', () => {
+    const { data } = fromTemplate({}, { ...TEMPLATE, synced: true });
     expect(data.template).toMatchObject({ UID: 'u-template', synced: true, '@id': TEMPLATE['@id'] });
+    expect(data.locked).toBe(true);
+  });
+
+  it('unlocks a block that turns to a copied template', () => {
+    expect(fromTemplate({ locked: true }, TEMPLATE).data).not.toHaveProperty('locked');
   });
 
   it('gives every element a new id and leaves the template untouched', () => {
@@ -48,33 +48,6 @@ describe('a copy of a template', () => {
     expect(image.url).toBe('resolveuid/u1');
     expect(image.children).toEqual([{ text: '' }]);
     expect(IMAGE.id).toBe('i1');
-  });
-});
-
-describe('the child blocks', () => {
-  it('are the Plone blocks at any depth, with their path into the data', () => {
-    expect(childBlocks([HEADING, COLUMNS])).toEqual([
-      { path: 'blocks.main.value.1.children.0.children.0', node: IMAGE },
-    ]);
-  });
-});
-
-describe('setPath', () => {
-  it('replaces one value and copies only along the path', () => {
-    const data = { blocks: { main: { value: [HEADING, COLUMNS] } }, other: { kept: true } };
-    const next = setPath(data, 'blocks.main.value.0', { ...HEADING, id: 'h2' });
-    expect(next.blocks.main.value[0].id).toBe('h2');
-    expect(next.blocks.main.value[1]).toBe(COLUMNS);
-    expect(next.other).toBe(data.other);
-    expect(data.blocks.main.value[0]).toBe(HEADING);
-  });
-});
-
-describe('plainTextOf', () => {
-  it('reads unformatted text and refuses formatted text', () => {
-    expect(plainTextOf(HEADING)).toBe('Our partners');
-    expect(plainTextOf({ type: 'p', children: [{ text: 'a', bold: true }] })).toBeNull();
-    expect(plainTextOf({ type: 'p', children: [{ type: 'a', url: '/', children: [{ text: 'x' }] }] })).toBeNull();
   });
 });
 

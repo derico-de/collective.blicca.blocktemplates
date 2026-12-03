@@ -7,16 +7,11 @@
       "edit": "Vorlage bearbeiten"
     },
     "field": {
-      "text": "Text",
       "width": "Blockbreite",
       "theme": "Theme"
     },
     "fieldset": {
-      "section": "Abschnitt",
-      "child": "{{title}} {{number}}"
-    },
-    "note": {
-      "unknown_block": "Der Blocktyp {{type}} ist in diesem Editor nicht verfügbar."
+      "section": "Abschnitt"
     },
     "picker": {
       "title": "Vorlage wählen",

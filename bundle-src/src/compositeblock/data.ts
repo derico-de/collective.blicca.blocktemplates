@@ -1,12 +1,5 @@
-/**
- * The stored block: the template it came from, and a copy of the template's
- * top-level Plate nodes as a region of its own, `blocks.main`. restapi's
- * nested-blocks visitor walks that region, so the copied blocks get their
- * transformers on save and load like the page's own.
- */
+// The stored block is a container block (editor contract §1.16): its data names the template, its children are the blocks.
 export const COMPOSITE_BLOCK_TYPE = 'plone-collective.compositeblock';
-export const PLONE_BLOCK = 'ploneBlock';
-export const REGION_PATH = 'blocks.main.value';
 
 export type PlateNode = {
   type?: string;
@@ -21,7 +14,7 @@ export type TemplateRef = {
   id: string;
   title: string;
   UID: string;
-  /** Pages show the template's current blocks; the server serves them and stores no copy. */
+  /** Pages show the template's current blocks; the server serves them and stores none. */
   synced?: boolean;
   '@id'?: string;
 };
@@ -37,13 +30,8 @@ export type TemplateRecord = TemplateRef & {
 
 export type CompositeBlockData = Record<string, unknown> & {
   template?: TemplateRef;
-  blocks?: { main?: { '@type': 'plate'; value: PlateNode[] } };
+  locked?: boolean;
 };
-
-export const isSynced = (data: CompositeBlockData) => Boolean(data.template?.synced);
-
-export const nodesOf = (data: CompositeBlockData): PlateNode[] =>
-  Array.isArray(data.blocks?.main?.value) ? data.blocks!.main!.value : [];
 
 const isElement = (node: PlateNode) => typeof node.type === 'string';
 
@@ -59,48 +47,22 @@ export function withFreshIds(nodes: PlateNode[]): PlateNode[] {
   });
 }
 
-export function fromTemplate(data: CompositeBlockData, template: TemplateRecord): CompositeBlockData {
+export const isSynced = (data: CompositeBlockData) => Boolean(data.template?.synced);
+
+/** The block's data and children once `template` is picked: a synced one is shown locked, a copied one is the page's own. */
+export function fromTemplate(data: CompositeBlockData, template: TemplateRecord) {
+  const { locked: _locked, ...rest } = data;
+  const ref: TemplateRef = { id: template.id, title: template.title, UID: template.UID };
+  const synced = Boolean(template.synced);
   return {
-    ...data,
-    template: {
-      id: template.id,
-      title: template.title,
-      UID: template.UID,
-      ...(template.synced ? { synced: true, '@id': template['@id'] } : {}),
-    },
-    blocks: { main: { '@type': 'plate', value: withFreshIds(template.value ?? []) } },
+    data: {
+      ...rest,
+      template: synced ? { ...ref, synced: true, '@id': template['@id'] } : ref,
+      ...(synced ? { locked: true } : {}),
+    } as CompositeBlockData,
+    children: withFreshIds(template.value ?? []),
   };
 }
-
-export type ChildBlock = { path: string; node: PlateNode };
-
-/** The Plone blocks among the nodes at any depth, each with its path into the block's data. */
-export function childBlocks(nodes: PlateNode[], base = REGION_PATH): ChildBlock[] {
-  return nodes.flatMap((node, index) => {
-    const path = `${base}.${index}`;
-    if (node.type === PLONE_BLOCK) return [{ path, node }];
-    return Array.isArray(node.children) ? childBlocks(node.children, `${path}.children`) : [];
-  });
-}
-
-/** `{a: [{b: 1}]}`, `a.0.b`, `2` → `{a: [{b: 2}]}`; copies along the path, shares the rest. */
-export function setPath<T>(source: T, path: string, value: unknown): T {
-  const [head, ...rest] = path.split('.');
-  const container: any = Array.isArray(source) ? [...source] : { ...(source as object) };
-  container[head] = rest.length ? setPath(container[head] ?? {}, rest.join('.'), value) : value;
-  return container;
-}
-
-/** The text of an element whose children are unformatted text leaves only; else null. */
-export function plainTextOf(node: PlateNode): string | null {
-  const leaves = node.children ?? [];
-  const plain = leaves.every(
-    (leaf) => !isElement(leaf) && Object.keys(leaf).every((key) => key === 'text'),
-  );
-  return plain ? leaves.map((leaf) => leaf.text ?? '').join('') : null;
-}
-
-export const TEXT_ELEMENTS = ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote'];
 
 /** `Team Section!` → `team-section`, as the server renders it. */
 export const classModifier = (templateId = '') =>

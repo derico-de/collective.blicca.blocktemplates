@@ -73,19 +73,26 @@ run('synced-block', async (page, { browser, seen }) => {
   await card.click();
   await page.locator(SECTION).waitFor({ timeout: 10000 });
   expectEqual(await page.locator(`${SECTION} h3`).textContent(), 'Shared words', 'canvas: the template words');
-  expectEqual(await page.locator(`${SECTION} textarea`).count(), 0, 'canvas: no field to type in');
+  // Its blocks are inert: the press lands on the section, as a person's does.
+  const box = await page.locator(`${SECTION} h3`).boundingBox();
+  await page.mouse.click(box.x + 10, box.y + box.height / 2);
   expectEqual(
-    await page.locator(`${SECTION} .compositeblock-bar-edit`).getAttribute('href'),
+    await page.locator(`${SECTION} .compositeblock-bar-edit`).getAttribute('href', { timeout: 5000 }),
     `${BASE}/block-templates/${TEMPLATE_ID}/@@aurora-edit`,
-    'canvas: the bar links to the template',
+    'canvas: a press on its blocks selects it, and its bar links to the template',
   );
+  await page.keyboard.press('Escape');
+  await caretAtTheEnd(page, 'Start here.');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.type('typed', { delay: 20 });
+  expectEqual(await page.locator(`${SECTION} h3`).textContent(), 'Shared words', 'canvas: its blocks take no typing');
   await shoot(page, '1-synced');
 
   // -- 2. saved ------------------------------------------------------------------
   await saveButton(page).click();
   await page.waitForTimeout(3000);
   const block = storedBlock(await storedPage());
-  expectEqual(block.template.synced, true, 'saved: the block is synced');
+  expectEqual([block.type, block.template.synced, block.locked], ['ploneContainer', true, true], 'saved: a locked container block');
 
   // -- 3. the template changes -----------------------------------------------------
   await api('PATCH', `/block-templates/${TEMPLATE_ID}`, { blocks: region(node('h3', 'New shared words')) });

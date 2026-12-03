@@ -1,23 +1,7 @@
-/**
- * The canvas: the picker until a template is chosen, then the copied blocks
- * in a section named after the template, with a bar to reset them to the
- * template while the block is selected.
- */
-import { useState, type SyntheticEvent } from 'react';
+// The chrome around the blocks the editor gives it: the picker until a template is chosen, then a bar while selected.
+import { useState, type ReactNode, type SyntheticEvent } from 'react';
 
-import {
-  REGION_PATH,
-  fromTemplate,
-  isSynced,
-  nodesOf,
-  sectionClass,
-  setPath,
-  type CompositeBlockData,
-  type PlateNode,
-  type TemplateRecord,
-} from './data';
-import { childBlockLabels } from './labels';
-import Nodes from './Nodes';
+import { fromTemplate, isSynced, sectionClass, type CompositeBlockData, type PlateNode, type TemplateRecord } from './data';
 import TemplatePicker from './TemplatePicker';
 import { fetchTemplates } from './templates';
 import { translate } from '../i18n';
@@ -26,7 +10,10 @@ export type CompositeBlockEditProps = {
   block?: string;
   data?: CompositeBlockData;
   selected?: boolean;
+  locked?: boolean;
+  children?: ReactNode;
   onChangeBlock?: (block: string, data: CompositeBlockData) => void;
+  onChangeChildren?: (nodes: PlateNode[]) => void;
 };
 
 const stop = (event: SyntheticEvent) => event.stopPropagation();
@@ -85,26 +72,32 @@ function SyncedBar({ data }: { data: CompositeBlockData }) {
   );
 }
 
-export function CompositeBlockEdit({ block = '', data = {}, selected, onChangeBlock }: CompositeBlockEditProps) {
-  const change = (next: CompositeBlockData) => onChangeBlock?.(block, next);
+export function CompositeBlockEdit({
+  block = '',
+  data = {},
+  selected,
+  children,
+  onChangeBlock,
+  onChangeChildren,
+}: CompositeBlockEditProps) {
+  const apply = (template: TemplateRecord) => {
+    const picked = fromTemplate(data, template);
+    onChangeBlock?.(block, picked.data);
+    onChangeChildren?.(picked.children);
+  };
 
   if (!data.template) {
-    return <TemplatePicker selected={selected} onPick={(template) => change(fromTemplate(data, template))} />;
-  }
-  const nodes = nodesOf(data);
-  if (isSynced(data)) {
     return (
-      <section className={sectionClass(data)}>
-        {selected && <SyncedBar data={data} />}
-        <Nodes nodes={nodes} path={REGION_PATH} />
-      </section>
+      <>
+        <TemplatePicker selected={selected} onPick={apply} />
+        {children}
+      </>
     );
   }
-  const onChangeNode = (path: string, node: PlateNode) => change(setPath(data, path, node));
   return (
     <section className={sectionClass(data)}>
-      {selected && <ResetBar data={data} onReset={(template) => change(fromTemplate(data, template))} />}
-      <Nodes nodes={nodes} path={REGION_PATH} onChangeNode={onChangeNode} labels={childBlockLabels(nodes)} />
+      {selected && (isSynced(data) ? <SyncedBar data={data} /> : <ResetBar data={data} onReset={apply} />)}
+      {children}
     </section>
   );
 }

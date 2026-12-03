@@ -7,21 +7,8 @@
 .compositeblock {
   display: flow-root;
 }
-.compositeblock > .block {
-  width: 100%;
-  max-width: 100%;
-  margin-inline: 0;
-  padding-inline: 0;
-}
 
-/* Canvas only from here on: the picker, the bar and the typed-in-place text. */
-.compositeblock-child-label {
-  margin: 0 0 0.25rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  opacity: 0.6;
-}
+/* Canvas only from here on: the picker and the bar. */
 .compositeblock-picker,
 .compositeblock-bar {
   font-size: 0.875rem;
@@ -168,38 +155,4 @@
   color: inherit;
   font: inherit;
   cursor: pointer;
-}
-.compositeblock-input {
-  display: block;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  resize: none;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  letter-spacing: inherit;
-  line-height: inherit;
-  text-align: inherit;
-  field-sizing: content;
-}
-.compositeblock-input::placeholder {
-  color: inherit;
-  opacity: 0.45;
-}
-.compositeblock-input:focus-visible {
-  outline: 1px dashed currentColor;
-  outline-offset: 2px;
-}
-.compositeblock-node-column_group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-.compositeblock-node-column {
-  flex: 1 1 12rem;
-  min-width: 0;
 }
