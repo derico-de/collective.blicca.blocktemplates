@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: collective.blicca.blocktemplates\n"
-"POT-Creation-Date: 2026-12-02 20:57+0000\n"
+"POT-Creation-Date: 2026-12-03 09:45+0000\n"
 "PO-Revision-Date: 2026-12-02\n"
 "Last-Translator: Maik Derstappen <md@derico.de>\n"
 "Language-Team: Plone <dev@plone.org>\n"
@@ -46,10 +46,23 @@ msgstr "Enthält die Kompositblock-Vorlagen, die Autoren als Kompositblöcke ein
 msgid "Keep pages in sync"
 msgstr "Seiten synchron halten"
 
+#: ../views/template_folder_listing.py:52
+msgid "No"
+msgstr "Nein"
+
 #: ../content/composite_block_template.py:18
 msgid "Pages that use this template show its current blocks and cannot change them. Otherwise each page gets a copy of the blocks to edit."
 msgstr "Seiten, die diese Vorlage verwenden, zeigen ihre aktuellen Blöcke und können sie nicht ändern. Andernfalls erhält jede Seite eine Kopie der Blöcke zum Bearbeiten."
 
+#: ../views/template_folder_listing.pt:24
+#: ../views/template_folder_listing.py:47
+msgid "Synced"
+msgstr "Synchron"
+
 #: ../configure.zcml:28
 msgid "Uninstalls collective.blicca.blocktemplates"
 msgstr "Deinstalliert collective.blicca.blocktemplates"
+
+#: ../views/template_folder_listing.py:52
+msgid "Yes"
+msgstr "Ja"

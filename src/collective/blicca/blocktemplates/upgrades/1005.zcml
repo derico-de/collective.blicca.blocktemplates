@@ -1,0 +1,19 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    i18n_domain="collective.blicca.blocktemplates">
+
+  <genericsetup:upgradeSteps
+      source="1004"
+      destination="1005"
+      profile="collective.blicca.blocktemplates:default">
+
+    <genericsetup:upgradeStep
+        title="Show the template folder as a table"
+        description="Make the table with a Synced column the template folder's default view."
+        handler=".v1005.upgrade"
+        />
+
+  </genericsetup:upgradeSteps>
+
+</configure>
