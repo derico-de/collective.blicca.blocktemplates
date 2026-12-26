@@ -1,4 +1,5 @@
 """The standard listings of the template folder."""
+
 import os
 
 import plone.app.contenttypes.browser

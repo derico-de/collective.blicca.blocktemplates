@@ -1,4 +1,5 @@
 """The Composite Block Templates as the editor inserts them."""
+
 from plone import api
 from plone.app.uuid.utils import uuidToObject
 from plone.blicca.auroraeditor import MAIN_REGION

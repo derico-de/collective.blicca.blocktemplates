@@ -1,4 +1,5 @@
 """Add the lead image to the template."""
+
 import logging
 
 

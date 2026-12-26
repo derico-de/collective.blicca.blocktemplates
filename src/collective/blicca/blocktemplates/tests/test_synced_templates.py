@@ -1,4 +1,5 @@
 """A composite block holds blocks of the page; a synced template's come live from the template."""
+
 import pytest
 from plone import api
 from plone.app.testing import logout
@@ -57,7 +58,14 @@ EMPTY = [{"type": "p", "children": [{"text": ""}]}]
 
 def composite(template, children=None, **data):
     ref = {"UID": template.UID(), "id": template.getId(), "title": template.Title()}
-    return {"type": "ploneContainer", "@type": COMPOSITE, "id": "c1", "template": ref, "children": children or EMPTY, **data}
+    return {
+        "type": "ploneContainer",
+        "@type": COMPOSITE,
+        "id": "c1",
+        "template": ref,
+        "children": children or EMPTY,
+        **data,
+    }
 
 
 def served(page, node):
@@ -141,7 +149,13 @@ def test_the_published_page_renders_the_template_blocks(page, template, integrat
 
 
 def test_a_reference_list_in_the_template_is_resolved_for_the_page(page, template):
-    teaser = {"type": "ploneBlock", "@type": "teaser", "id": "t1", "href": [], "children": [{"text": ""}]}
+    teaser = {
+        "type": "ploneBlock",
+        "@type": "teaser",
+        "id": "t1",
+        "href": [],
+        "children": [{"text": ""}],
+    }
     template.blocks = region(text("h3", "Our partners", "h1"), teaser)
     node = served(page, composite(template))
     assert [child.get("@type") for child in node["children"]] == [None, "teaser"]

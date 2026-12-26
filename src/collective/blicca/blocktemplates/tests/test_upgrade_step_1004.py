@@ -1,4 +1,5 @@
 """Upgrade step 1003 -> 1004 moves stored composite blocks into container blocks."""
+
 from plone import api
 from plone.app.testing import setRoles
 from plone.app.testing import TEST_USER_ID
@@ -51,7 +52,13 @@ def test_a_composite_block_inside_columns_and_inside_another_is_moved_too(integr
     portal = integration["portal"]
     setRoles(portal, TEST_USER_ID, ["Manager"])
     inner = old_composite(HEADING, id="c2")
-    page = page_with(portal, {"type": "column_group", "children": [{"type": "column", "children": [old_composite(inner)]}]})
+    page = page_with(
+        portal,
+        {
+            "type": "column_group",
+            "children": [{"type": "column", "children": [old_composite(inner)]}],
+        },
+    )
     upgrade(portal.portal_setup)
     outer = page.blocks["main"]["value"][0]["children"][0]["children"][0]
     assert outer["type"] == "ploneContainer"
@@ -64,7 +71,9 @@ def test_an_empty_composite_block_gets_a_paragraph(integration):
     setRoles(portal, TEST_USER_ID, ["Manager"])
     page = page_with(portal, old_composite())
     upgrade(portal.portal_setup)
-    assert page.blocks["main"]["value"][0]["children"] == [{"type": "p", "children": [{"text": ""}]}]
+    assert page.blocks["main"]["value"][0]["children"] == [
+        {"type": "p", "children": [{"text": ""}]}
+    ]
 
 
 def test_the_site_root_is_moved_too(integration):

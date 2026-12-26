@@ -1,4 +1,5 @@
 """The public rendering of a composite block."""
+
 import pytest
 from plone import api
 from plone.app.testing import setRoles

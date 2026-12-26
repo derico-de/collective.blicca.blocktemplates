@@ -1,4 +1,5 @@
 """Setup handlers for collective.blicca.blocktemplates."""
+
 from plone import api
 from plone.base.interfaces import INonInstallable
 from plone.dexterity.utils import createContentInContainer

@@ -1,4 +1,5 @@
 """Upgrade step 1000 -> 1001 adds the types to a site installed without them."""
+
 import pytest
 from plone import api
 from plone.app.testing import setRoles

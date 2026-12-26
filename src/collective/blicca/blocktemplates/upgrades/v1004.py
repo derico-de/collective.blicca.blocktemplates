@@ -1,4 +1,5 @@
 """Move composite blocks into container blocks."""
+
 import logging
 
 from plone import api
@@ -17,7 +18,9 @@ def copied_nodes(node):
 
 
 def as_container(node):
-    """``{"type": "ploneBlock", "blocks": {"main": {"value": [h3]}}}`` → ``{"type": "ploneContainer", "children": [h3]}``."""
+    """``{"type": "ploneBlock", "blocks": {"main": {"value": [h3]}}}`` becomes
+    ``{"type": "ploneContainer", "children": [h3]}``.
+    """
     data = {key: value for key, value in node.items() if key not in ("type", "blocks", "children")}
     children = converted(copied_nodes(node))[0] or EMPTY_CHILDREN
     return {**data, "type": "ploneContainer", "children": children}
@@ -65,6 +68,8 @@ def migrate(obj):
 def upgrade(context):
     """Upgrade from profile version 1003 to 1004."""
     portal = api.portal.get()
-    objects = [portal] + [brain.getObject() for brain in api.content.find(object_provides=IBlocks.__identifier__)]
+    objects = [portal] + [
+        brain.getObject() for brain in api.content.find(object_provides=IBlocks.__identifier__)
+    ]
     count = sum(migrate(obj) for obj in objects)
     logger.info("Moved the composite blocks of %s objects into container blocks", count)

@@ -1,4 +1,5 @@
 """The folder that holds the Composite Block Templates."""
+
 from plone.dexterity.content import Container
 from plone.supermodel import model
 from zope.interface import implementer

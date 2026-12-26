@@ -1,4 +1,5 @@
 """Upgrade step 1002 -> 1003 gives the template its lead image."""
+
 from collective.blicca.blocktemplates.upgrades.v1003 import upgrade
 
 

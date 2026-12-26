@@ -1,4 +1,5 @@
 """The template folder lists its templates like a normal folder, synced ones marked."""
+
 import pytest
 from plone import api
 from plone.app.testing import setRoles

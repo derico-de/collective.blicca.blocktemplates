@@ -1,4 +1,5 @@
 """Testing setup for collective.blicca.blocktemplates."""
+
 import os
 
 import plone.app.theming

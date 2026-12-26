@@ -1,4 +1,5 @@
 """The Composite Block Template content type."""
+
 from plone.dexterity.content import Item
 from plone.supermodel import model
 from zope import schema

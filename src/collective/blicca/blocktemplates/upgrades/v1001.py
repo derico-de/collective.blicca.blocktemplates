@@ -1,4 +1,5 @@
 """Add the Composite Block Template types."""
+
 import logging
 
 from plone import api

@@ -1,4 +1,5 @@
 """The composite block's serialization: a synced template's blocks come live from the template."""
+
 from plone.base.interfaces import IPloneSiteRoot
 from plone.restapi.behaviors import IBlocks
 from plone.restapi.interfaces import IBlockFieldDeserializationTransformer
@@ -40,7 +41,9 @@ def with_template_ref(value, template):
 
 def is_empty_paragraph(node):
     leaves = node.get("children") or []
-    return node.get("type") == "p" and all(set(leaf) == {"text"} and not leaf["text"].strip() for leaf in leaves)
+    return node.get("type") == "p" and all(
+        set(leaf) == {"text"} and not leaf["text"].strip() for leaf in leaves
+    )
 
 
 def has_own_blocks(value):
