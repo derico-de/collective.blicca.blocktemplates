@@ -1,4 +1,5 @@
 """Register the composite block with the editor."""
+
 import logging
 
 

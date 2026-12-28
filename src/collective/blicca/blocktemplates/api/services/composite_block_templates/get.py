@@ -1,4 +1,5 @@
 """GET @composite-block-templates: the templates the composite block offers."""
+
 from plone.restapi.services import Service
 
 from collective.blicca.blocktemplates.templates import find_templates

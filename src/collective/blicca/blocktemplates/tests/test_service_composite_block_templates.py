@@ -1,12 +1,13 @@
 """GET @composite-block-templates lists the templates with their blocks."""
+
 import base64
 
 import pytest
-from plone.namedfile.file import NamedBlobImage
 from plone import api
 from plone.app.testing import logout
 from plone.app.testing import setRoles
 from plone.app.testing import TEST_USER_ID
+from plone.namedfile.file import NamedBlobImage
 from zope.component import getMultiAdapter
 
 

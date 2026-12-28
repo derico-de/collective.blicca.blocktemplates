@@ -1,4 +1,5 @@
 """Test collective.blicca.blocktemplates installation."""
+
 import pytest
 from plone import api
 from plone.app.testing import setRoles

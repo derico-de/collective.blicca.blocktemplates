@@ -1,10 +1,11 @@
 """The Composite Block Template type and the folder that holds it."""
+
 import pytest
 from Acquisition import aq_base
 from plone import api
+from plone.app.contenttypes.behaviors.leadimage import ILeadImage
 from plone.app.testing import setRoles
 from plone.app.testing import TEST_USER_ID
-from plone.app.contenttypes.behaviors.leadimage import ILeadImage
 from plone.restapi.behaviors import IBlocks
 from zope.i18n import translate
 

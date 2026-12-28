@@ -1,4 +1,5 @@
 """The public renderer (``@@aurora-block-plone-collective.compositeblock``)."""
+
 import re
 
 from plone.blicca.auroraeditor.rendering import BaseBlockView

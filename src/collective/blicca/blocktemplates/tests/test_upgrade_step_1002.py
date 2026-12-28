@@ -1,4 +1,5 @@
 """Upgrade step 1001 -> 1002 registers the composite block with the editor."""
+
 from plone import api
 
 from collective.blicca.blocktemplates.upgrades.v1002 import upgrade

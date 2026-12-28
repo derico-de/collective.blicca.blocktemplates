@@ -1,4 +1,5 @@
 """Upgrade step 1004 -> 1005 makes the table the template folder's default view."""
+
 from collective.blicca.blocktemplates.upgrades.v1005 import upgrade
 
 

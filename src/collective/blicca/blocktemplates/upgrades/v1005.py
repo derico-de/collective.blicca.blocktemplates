@@ -1,4 +1,5 @@
 """Show the template folder as a table."""
+
 import logging
 
 
