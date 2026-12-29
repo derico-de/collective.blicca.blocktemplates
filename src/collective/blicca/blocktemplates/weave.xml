@@ -1,0 +1,15 @@
+<templates xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+           xmlns:tal="http://xml.zope.org/namespaces/tal">
+
+  <template id="collective.blicca.blocktemplates.listing"
+            mode="primary"
+            inherit="plone.app.contenttypes:listing">
+    <xpath expr="//div[@metal:define-macro='listitem']/div/a" position="after">
+      <span class="compositeblock-listing-synced badge text-bg-secondary ms-1"
+            tal:condition="python:getattr(obj, 'synced', False)"
+            i18n:domain="collective.blicca.blocktemplates"
+            i18n:translate="">Synced</span>
+    </xpath>
+  </template>
+
+</templates>

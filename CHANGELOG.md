@@ -24,3 +24,6 @@
   table with a "Synced" column; the standard view marks synced ones. The
   stock listings left them out: they are kept out of site search. Upgrade
   step 1005 makes the table the folder's default view.
+- Require Plone 6.2 and `plone.weaver`. The template folder's standard view is
+  Plone's own listing with the "Synced" mark patched in instead of a copy, so
+  changes from Plone, and patches from a theme, reach it too.
