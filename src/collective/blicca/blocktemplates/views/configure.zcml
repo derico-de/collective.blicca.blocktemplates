@@ -1,6 +1,7 @@
 <configure
     xmlns="http://namespaces.zope.org/zope"
     xmlns:browser="http://namespaces.zope.org/browser"
+    xmlns:plone="http://namespaces.plone.org/plone"
     i18n_domain="collective.blicca.blocktemplates">
 
   <browser:page
@@ -12,11 +13,12 @@
       layer="collective.blicca.blocktemplates.interfaces.ICollectiveBliccaBlocktemplatesLayer"
       />
 
-  <browser:page
+  <!-- Plone's listing_view, synced templates marked. -->
+  <plone:weaverPage
       name="listing_view"
       for="collective.blicca.blocktemplates.content.composite_block_template_folder.ICompositeBlockTemplateFolder"
-      class=".template_folder_listing.TemplateFolderListing"
-      template="template_folder_listing.pt"
+      class=".template_folder_listing.TemplateFolderView"
+      template="collective.blicca.blocktemplates.listing"
       permission="zope2.View"
       layer="collective.blicca.blocktemplates.interfaces.ICollectiveBliccaBlocktemplatesLayer"
       />

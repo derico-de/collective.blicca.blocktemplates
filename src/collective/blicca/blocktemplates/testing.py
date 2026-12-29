@@ -6,6 +6,7 @@ import plone.app.theming
 import plone.blicca.auroraeditor
 import plone.restapi
 import plone.volto
+import plone.weaver
 from plone.app.contenttypes.testing import PLONE_APP_CONTENTTYPES_FIXTURE
 from plone.app.testing import FunctionalTesting
 from plone.app.testing import IntegrationTesting
@@ -34,6 +35,7 @@ class CollectiveBliccaBlocktemplatesLayer(PloneSandboxLayer):
         self.loadZCML(package=plone.volto)
         self.loadZCML(package=plone.blicca.auroraeditor)
         self.loadZCML(package=collective.blicca.blocktemplates)
+        self.loadZCML(name="overrides.zcml", package=plone.weaver)
 
     def setUpPloneSite(self, portal):
         """Set up Plone site."""

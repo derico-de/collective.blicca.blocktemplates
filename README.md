@@ -33,7 +33,7 @@ Typical uses:
 
 ## Requirements
 
-- Plone 6.0 or later
+- Plone 6.2 or later
 - `plone.blicca.auroraeditor` 2.0.0a1 or later
 
 ## Installation

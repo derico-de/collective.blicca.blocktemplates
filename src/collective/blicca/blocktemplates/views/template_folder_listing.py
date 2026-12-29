@@ -26,12 +26,6 @@ class TemplateFolderView(FolderView):
         return super().results(**kwargs)
 
 
-class TemplateFolderListing(TemplateFolderView):
-    """Plone's listing_view, synced templates marked."""
-
-    plone_listing = ViewPageTemplateFile("listing.pt", _prefix=PLONE_TEMPLATES)
-
-
 class TemplateFolderTable(TemplateFolderView):
     """Plone's tabular_view with a Synced column after the title."""
 

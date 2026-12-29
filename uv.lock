@@ -504,6 +504,7 @@ dependencies = [
     { name = "plone-blicca-auroraeditor" },
     { name = "plone-restapi" },
     { name = "plone-volto" },
+    { name = "plone-weaver" },
 ]
 
 [package.optional-dependencies]
@@ -519,12 +520,13 @@ test = [
 [package.metadata]
 requires-dist = [
     { name = "invoke", marker = "extra == 'test'" },
-    { name = "plone", specifier = ">=6.0" },
+    { name = "plone", specifier = ">=6.2" },
     { name = "plone-app-testing", marker = "extra == 'test'" },
     { name = "plone-blicca-auroraeditor", editable = "../plone.blicca.auroraeditor" },
     { name = "plone-restapi" },
     { name = "plone-testing", marker = "extra == 'test'" },
     { name = "plone-volto" },
+    { name = "plone-weaver" },
     { name = "pytest", marker = "extra == 'test'" },
     { name = "pytest-cov", marker = "extra == 'test'" },
     { name = "pytest-plone", marker = "extra == 'test'", specifier = ">=0.5.0" },
@@ -2709,24 +2711,33 @@ source = { editable = "../plone.blicca.auroraeditor" }
 dependencies = [
     { name = "pillow" },
     { name = "plone-api" },
+    { name = "plone-app-content" },
+    { name = "plone-app-linkintegrity" },
     { name = "plone-app-upgrade" },
     { name = "plone-browserlayer" },
+    { name = "plone-dexterity" },
     { name = "plone-locking" },
     { name = "plone-restapi" },
     { name = "plone-volto" },
     { name = "products-cmfplone" },
     { name = "requests" },
     { name = "setuptools" },
+    { name = "z3c-relationfield" },
+    { name = "zope-copy" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "pillow", specifier = ">=13.0.0" },
     { name = "plone-api" },
+    { name = "plone-app-content" },
     { name = "plone-app-contenttypes", marker = "extra == 'test'" },
+    { name = "plone-app-linkintegrity" },
+    { name = "plone-app-multilingual", marker = "extra == 'test'" },
     { name = "plone-app-testing", marker = "extra == 'test'" },
     { name = "plone-app-upgrade" },
     { name = "plone-browserlayer" },
+    { name = "plone-dexterity" },
     { name = "plone-locking" },
     { name = "plone-restapi", specifier = ">=10.3.0" },
     { name = "plone-testing", marker = "extra == 'test'" },
@@ -2736,6 +2747,8 @@ requires-dist = [
     { name = "pytest-plone", marker = "extra == 'test'", specifier = ">=0.5.0" },
     { name = "requests" },
     { name = "setuptools" },
+    { name = "z3c-relationfield" },
+    { name = "zope-copy" },
 ]
 provides-extras = ["test"]
 
@@ -3531,6 +3544,25 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/cd/64/e1faf18db9b3f21832f6fa4eed61b7ab1908b06b8d89d08f84d0bcc16fb5/plone_volto-6.2.1.tar.gz", hash = "sha256:a3b961dcefda544ac39fbf96f5115c861768248e2ef16c23c56158c5985f1fb7", size = 273410, upload-time = "2026-11-18T07:29:36.139Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d8/02/989d4c3511d5776df50330277f115655d60a1c5449b380b03fc065179c4a/plone_volto-6.2.1-py3-none-any.whl", hash = "sha256:4863595dbe9e83bdc9afb357bb28ea9f22f1eb36b690c696c0a7135ab2ac47a2", size = 275270, upload-time = "2026-11-18T07:29:34.946Z" },
+]
+
+[[package]]
+name = "plone-weaver"
+version = "1.0.0a2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "chameleon" },
+    { name = "cssselect" },
+    { name = "lxml" },
+    { name = "paste" },
+    { name = "plone-app-caching" },
+    { name = "plone-app-upgrade" },
+    { name = "plone-classicui" },
+    { name = "products-cmfplone" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/d0/fa/65b983b8af78ecae56bd083e691a8133ef4541fa09dbf7439e5533e6b385/plone_weaver-1.0.0a2.tar.gz", hash = "sha256:5a8cc595cd3c07f63fa30dcd817c29fa85b1d0f9393e26921d33bfc66afc0517", size = 282551, upload-time = "2026-12-29T10:45:27.248Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/48/d0/5f5862bb501a4b24330a40fc3fc3aca6cfda12b5cc57032dc48d5d45fed4/plone_weaver-1.0.0a2-py3-none-any.whl", hash = "sha256:2da558a455d691f8040248dc55b4a0a6696f5f71e6e812e42e16af058fec9310", size = 44542, upload-time = "2026-12-29T10:45:25.554Z" },
 ]
 
 [[package]]

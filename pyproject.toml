@@ -13,7 +13,7 @@ classifiers = [
     "Environment :: Web Environment",
     "Framework :: Plone",
     "Framework :: Plone :: Addon",
-    "Framework :: Plone :: 6.0",
+    "Framework :: Plone :: 6.2",
     "License :: OSI Approved :: GNU General Public License v2 or later (GPLv2+)",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
@@ -23,10 +23,11 @@ classifiers = [
 keywords = ["Plone", "CMS"]
 
 dependencies = [
-    "Plone>=6.0",
+    "Plone>=6.2",
     "plone.blicca.auroraeditor>=2.0.0a1",
     "plone.restapi",
     "plone.volto",
+    "plone.weaver",
 ]
 
 [project.optional-dependencies]
@@ -70,7 +71,7 @@ package_name = "collective.blicca.blocktemplates"
 package_title = "Collective Blicca Blocktemplates"
 package_description = "Composite blocks for the Aurora editor, inserted from Composite Block Templates edited as content"
 package_folder = "collective/blicca/blocktemplates"
-plone_version = "6.0"
+plone_version = "6.2"
 is_headless = false
 author_name = "Maik Derstappen"
 author_email = "md@derico.de"

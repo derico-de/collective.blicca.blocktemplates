@@ -1,5 +1,7 @@
 """The template folder lists its templates like a normal folder, synced ones marked."""
 
+import re
+
 import pytest
 from plone import api
 from plone.app.testing import setRoles
@@ -44,6 +46,21 @@ def test_a_synced_template_is_marked(listing):
     assert html.count('class="compositeblock-listing-synced') == 1
     partners, team = html.split("/block-templates/team", 1)
     assert "compositeblock-listing-synced" in partners
+
+
+def test_the_mark_follows_the_title_link(listing):
+    html = listing()
+    assert re.search(r">\s*Partners\s*</a>\s*<span class=\"compositeblock-listing-synced", html)
+
+
+def test_an_entry_shows_what_a_normal_listing_shows(integration, listing):
+    template = integration["portal"]["block-templates"]["partners"]
+    template.description = "Logos of our partners"
+    template.reindexObject()
+    html = listing()
+    assert html.count('<article class="mb-3 row"') == 2
+    assert "Logos of our partners" in html
+    assert "last modified" in html
 
 
 @pytest.fixture

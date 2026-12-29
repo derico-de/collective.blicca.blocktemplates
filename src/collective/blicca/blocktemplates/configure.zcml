@@ -50,6 +50,9 @@
   <include package=".upgrades" />
 
 
+  <include package="plone.weaver" />
+  <plone:weave file="weave.xml" />
+
   <include package=".views" />
 
 
