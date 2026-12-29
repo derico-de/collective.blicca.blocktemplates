@@ -11,6 +11,16 @@ Typical uses:
 - a call-to-action band, a team section, a FAQ layout the site repeats;
 - the same section in several pre-set looks, one template each.
 
+## Screenshots
+
+The dialog to pick a template, opened with **Block from template**:
+
+![A dialog with a search field and three templates, one marked as synced](https://raw.githubusercontent.com/derico-de/collective.blicca.blocktemplates/main/docs/screenshots/template-dialog.png)
+
+The section it adds to the page:
+
+![A section on the editor canvas with the template's name, a Reset to template button and the copied blocks](https://raw.githubusercontent.com/derico-de/collective.blicca.blocktemplates/main/docs/screenshots/section.png)
+
 ## Features
 
 - **Templates are content.** A Composite Block Template is edited in the
