@@ -38,6 +38,8 @@ The section it adds to the page:
 - **Synced or copied, the template decides.** A template set to keep pages
   in sync appears on every page as it is now: change the template, and all
   pages show the change. Otherwise each page gets a copy its authors edit.
+- **Managed from Site Setup.** The **Block Templates** control panel lists the
+  templates and adds new ones.
 - **Kept out of the way.** `/block-templates` is hidden from the navigation,
   and neither type shows up in the site search.
 
@@ -64,16 +66,21 @@ Installing creates the folder `/block-templates` (a Composite Block Template
 Folder, titled "Block Templates"). It is the only place a Composite Block
 Template can be added, and no other folder of that type can be added. It
 lists its templates in a table, like Plone's tabular view, with a **Synced**
-column.
+column and an **Add block template** button above it.
+
+The **Block Templates** control panel in Site Setup shows the same table to
+everyone who can open Site Setup. Editors without that access work in
+`/block-templates`.
 
 Uninstalling takes both types out of the `plone.displayed_types` and
-`plone.types_not_searched` lists. The folder and its templates are content and
-stay.
+`plone.types_not_searched` lists and removes the control panel. The folder and
+its templates are content and stay.
 
 ## Writing a template
 
-1. Go to `/block-templates` and add a **Composite Block Template**, for example
-   "Gallery reference list", which ends up at `/block-templates/gallery-reference-list`.
+1. In Site Setup, open **Block Templates** and press **Add block template**.
+   Name the template, for example "Gallery reference list", which ends up at
+   `/block-templates/gallery-reference-list`.
 2. The Aurora editor opens. Add the blocks the section consists of and set
    them up the way a new section should start.
 3. Save.

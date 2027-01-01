@@ -28,3 +28,7 @@
   Plone's own listing with the "Synced" mark patched in instead of a copy, so
   changes from Plone, and patches from a theme, reach it too.
 - Show screenshots in the README.
+- Show an "Add block template" button above the templates in the template
+  folder. An empty folder says so and links to the same form.
+- Add the "Block Templates" control panel, which shows the template folder's
+  table in Site Setup (upgrade step 1006).

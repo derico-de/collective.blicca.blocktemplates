@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<object
+    xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+    name="portal_controlpanel"
+    meta_type="Plone Control Panel Tool"
+    i18n:domain="collective.blicca.blocktemplates">
+
+  <configlet
+      title="Block Templates"
+      action_id="block-templates-controlpanel"
+      appId="collective.blicca.blocktemplates"
+      category="Products"
+      condition_expr=""
+      icon_expr="string:bricks"
+      url_expr="string:${portal_url}/@@block-templates-controlpanel"
+      visible="True"
+      i18n:attributes="title">
+    <permission>Plone Site Setup: Overview</permission>
+  </configlet>
+
+</object>

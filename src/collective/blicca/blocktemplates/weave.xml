@@ -4,11 +4,28 @@
   <template id="collective.blicca.blocktemplates.listing"
             mode="primary"
             inherit="plone.app.contenttypes:listing">
+    <xpath expr="//metal:listingmacro" position="before">
+      <tal:add replace="structure view/add_button" />
+    </xpath>
     <xpath expr="//div[@metal:define-macro='listitem']/div/a" position="after">
       <span class="compositeblock-listing-synced badge text-bg-secondary ms-1"
             tal:condition="python:getattr(obj, 'synced', False)"
             i18n:domain="collective.blicca.blocktemplates"
             i18n:translate="">Synced</span>
+    </xpath>
+    <xpath expr="//metal:empty/p" position="replace">
+      <tal:empty condition="not:batch" replace="structure view/no_templates" />
+    </xpath>
+  </template>
+
+  <template id="collective.blicca.blocktemplates.listing_tabular"
+            mode="primary"
+            inherit="plone.app.contenttypes:listing_tabular">
+    <xpath expr="//metal:listingmacro" position="before">
+      <tal:add replace="structure view/add_button" />
+    </xpath>
+    <xpath expr="//metal:empty/p" position="replace">
+      <tal:empty condition="not:batch" replace="structure view/no_templates" />
     </xpath>
   </template>
 

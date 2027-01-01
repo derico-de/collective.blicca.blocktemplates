@@ -86,3 +86,51 @@ def test_the_table_says_which_templates_are_synced(table):
     partners, team = html.split("/block-templates/team", 1)
     assert ">Yes<" in partners.replace(" ", "").replace("\n", "")
     assert ">No<" in team.replace(" ", "").replace("\n", "")
+
+
+ADD_URL = "/block-templates/++add++CompositeBlockTemplate"
+ADD_BUTTON = re.compile(rf'<a class="btn btn-primary[^"]*"\s+href="[^"]*{re.escape(ADD_URL)}"')
+NO_TEMPLATES = "There are no block templates yet."
+
+
+@pytest.fixture(params=["tabular_view", "listing_view"])
+def view_name(request):
+    return request.param
+
+
+@pytest.fixture
+def render(integration, view_name):
+    """Render the template folder for a user with the given role."""
+    request = integration["request"]
+    alsoProvides(request, ICollectiveBliccaBlocktemplatesLayer)
+
+    def render(role="Manager"):
+        setRoles(integration["portal"], TEST_USER_ID, [role])
+        folder = integration["portal"]["block-templates"]
+        return getMultiAdapter((folder, request), name=view_name)()
+
+    return render
+
+
+def test_an_empty_folder_says_so_and_links_to_the_add_form(render):
+    html = render()
+    assert "There are currently no items in this folder." not in html
+    message = html.split(NO_TEMPLATES, 1)[1].split("</p>", 1)[0]
+    assert ADD_URL in message
+
+
+def test_the_add_button_is_above_the_message_of_an_empty_folder(render):
+    html = render()
+    assert ADD_BUTTON.search(html).start() < html.index(NO_TEMPLATES)
+
+
+def test_the_add_button_is_above_the_listed_templates(listing, render):
+    html = render()
+    assert ADD_BUTTON.search(html).start() < html.index("/block-templates/partners")
+    assert NO_TEMPLATES not in html
+
+
+def test_who_cannot_add_templates_gets_no_add_links(render):
+    html = render(role="Reader")
+    assert NO_TEMPLATES in html
+    assert ADD_URL not in html

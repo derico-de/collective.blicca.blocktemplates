@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: collective.blicca.blocktemplates\n"
-"POT-Creation-Date: 2026-12-03 09:45+0000\n"
+"POT-Creation-Date: 2027-01-01 20:04+0000\n"
 "PO-Revision-Date: 2026-12-02\n"
 "Last-Translator: Maik Derstappen <md@derico.de>\n"
 "Language-Team: Plone <dev@plone.org>\n"
@@ -16,6 +16,19 @@ msgstr ""
 
 #: ../profiles/default/types/CompositeBlockTemplate.xml
 msgid "A set of blocks with their settings that authors insert as one composite block"
+msgstr ""
+
+#: ../views/add_button.pt:4
+msgid "Add block template"
+msgstr ""
+
+#: ../views/no_templates.pt:4
+msgid "Add the first block template"
+msgstr ""
+
+#: ../profiles/default/controlpanel.xml
+#: ../views/templates_controlpanel.pt:11
+msgid "Block Templates"
 msgstr ""
 
 #: ../configure.zcml:19
@@ -42,27 +55,39 @@ msgstr ""
 msgid "Holds the Composite Block Templates authors insert as composite blocks"
 msgstr ""
 
-#: ../content/composite_block_template.py:17
+#: ../content/composite_block_template.py:18
 msgid "Keep pages in sync"
 msgstr ""
 
-#: ../views/template_folder_listing.py:52
+#: ../views/template_folder_listing.py:50
 msgid "No"
 msgstr ""
 
-#: ../content/composite_block_template.py:18
+#: ../content/composite_block_template.py:19
 msgid "Pages that use this template show its current blocks and cannot change them. Otherwise each page gets a copy of the blocks to edit."
 msgstr ""
 
-#: ../weave.xml:11
-#: ../views/template_folder_listing.py:47
+#: ../views/templates_controlpanel.pt:12
+msgid "Sections built once from blocks, which authors insert into pages."
+msgstr ""
+
+#: ../views/template_folder_listing.py:45
+#: ../weave.xml
 msgid "Synced"
+msgstr ""
+
+#: ../views/templates_controlpanel.pt:22
+msgid "The folder for block templates is missing. Reinstall the add-on to create it."
+msgstr ""
+
+#: ../views/no_templates.pt:3
+msgid "There are no block templates yet."
 msgstr ""
 
 #: ../configure.zcml:28
 msgid "Uninstalls collective.blicca.blocktemplates"
 msgstr ""
 
-#: ../views/template_folder_listing.py:52
+#: ../views/template_folder_listing.py:50
 msgid "Yes"
 msgstr ""

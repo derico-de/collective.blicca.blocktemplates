@@ -23,11 +23,21 @@
       layer="collective.blicca.blocktemplates.interfaces.ICollectiveBliccaBlocktemplatesLayer"
       />
 
-  <browser:page
+  <plone:weaverPage
       name="tabular_view"
       for="collective.blicca.blocktemplates.content.composite_block_template_folder.ICompositeBlockTemplateFolder"
       class=".template_folder_listing.TemplateFolderTable"
+      template="collective.blicca.blocktemplates.listing_tabular"
       permission="zope2.View"
+      layer="collective.blicca.blocktemplates.interfaces.ICollectiveBliccaBlocktemplatesLayer"
+      />
+
+  <browser:page
+      name="block-templates-controlpanel"
+      for="plone.base.interfaces.IPloneSiteRoot"
+      class=".templates_controlpanel.TemplatesControlPanel"
+      template="templates_controlpanel.pt"
+      permission="plone.app.controlpanel.Overview"
       layer="collective.blicca.blocktemplates.interfaces.ICollectiveBliccaBlocktemplatesLayer"
       />
 

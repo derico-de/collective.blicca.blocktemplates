@@ -1,0 +1,28 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+      xmlns:metal="http://xml.zope.org/namespaces/metal"
+      xmlns:tal="http://xml.zope.org/namespaces/tal"
+      metal:use-macro="context/prefs_main_template/macros/master"
+      i18n:domain="collective.blicca.blocktemplates">
+  <body>
+    <metal:main fill-slot="prefs_configlet_main">
+
+      <header>
+        <h1 i18n:translate="">Block Templates</h1>
+        <p class="lead"
+           i18n:translate="">Sections built once from blocks, which authors insert into pages.</p>
+      </header>
+
+      <div id="content-core"
+           tal:define="table view/folder_table">
+        <tal:table condition="nocall:table"
+                   define="view nocall:table">
+          <metal:table use-macro="view/index/macros/content-core" />
+        </tal:table>
+        <p tal:condition="not:nocall:table"
+           i18n:translate="">The folder for block templates is missing. Reinstall the add-on to create it.</p>
+      </div>
+
+    </metal:main>
+  </body>
+</html>
