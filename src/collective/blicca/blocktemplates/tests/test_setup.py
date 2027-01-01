@@ -50,6 +50,10 @@ class TestUninstall:
         registry = self.portal.portal_registry
         assert f"{ADDON_RECORD}.bundle" not in registry.records
 
+    def test_the_control_panel_is_removed(self):
+        actions = self.portal.portal_controlpanel.listActions()
+        assert "block-templates-controlpanel" not in [action.id for action in actions]
+
     def test_template_folder_stays(self):
         assert "block-templates" in self.portal.objectIds()
 

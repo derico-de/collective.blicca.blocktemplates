@@ -1,0 +1,19 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    i18n_domain="collective.blicca.blocktemplates">
+
+  <genericsetup:upgradeSteps
+      source="1005"
+      destination="1006"
+      profile="collective.blicca.blocktemplates:default">
+
+    <genericsetup:upgradeStep
+        title="Add the Block Templates control panel"
+        description="List the block templates in Site Setup, where they can be added."
+        handler=".v1006.upgrade"
+        />
+
+  </genericsetup:upgradeSteps>
+
+</configure>

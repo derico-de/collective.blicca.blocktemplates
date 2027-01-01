@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: collective.blicca.blocktemplates\n"
-"POT-Creation-Date: 2027-01-01 20:01+0000\n"
+"POT-Creation-Date: 2027-01-01 20:04+0000\n"
 "PO-Revision-Date: 2026-12-02\n"
 "Last-Translator: Maik Derstappen <md@derico.de>\n"
 "Language-Team: Plone <dev@plone.org>\n"
@@ -25,6 +25,11 @@ msgstr "Blockvorlage hinzufügen"
 #: ../views/no_templates.pt:4
 msgid "Add the first block template"
 msgstr "Erste Blockvorlage hinzufügen"
+
+#: ../profiles/default/controlpanel.xml
+#: ../views/templates_controlpanel.pt:11
+msgid "Block Templates"
+msgstr "Blockvorlagen"
 
 #: ../configure.zcml:19
 msgid "Collective Blicca Blocktemplates"
@@ -62,10 +67,18 @@ msgstr "Nein"
 msgid "Pages that use this template show its current blocks and cannot change them. Otherwise each page gets a copy of the blocks to edit."
 msgstr "Seiten, die diese Vorlage verwenden, zeigen ihre aktuellen Blöcke und können sie nicht ändern. Andernfalls erhält jede Seite eine Kopie der Blöcke zum Bearbeiten."
 
+#: ../views/templates_controlpanel.pt:12
+msgid "Sections built once from blocks, which authors insert into pages."
+msgstr "Einmal aus Blöcken gebaute Abschnitte, die Autoren in Seiten einfügen."
+
 #: ../views/template_folder_listing.py:45
 #: ../weave.xml
 msgid "Synced"
 msgstr "Synchron"
+
+#: ../views/templates_controlpanel.pt:22
+msgid "The folder for block templates is missing. Reinstall the add-on to create it."
+msgstr "Der Ordner für Blockvorlagen fehlt. Installieren Sie das Add-on neu, um ihn anzulegen."
 
 #: ../views/no_templates.pt:3
 msgid "There are no block templates yet."

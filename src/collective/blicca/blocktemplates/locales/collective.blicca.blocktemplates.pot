@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2027-01-01 20:01+0000\n"
+"POT-Creation-Date: 2027-01-01 20:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -27,6 +27,11 @@ msgstr ""
 
 #: ../views/no_templates.pt:4
 msgid "Add the first block template"
+msgstr ""
+
+#: ../profiles/default/controlpanel.xml
+#: ../views/templates_controlpanel.pt:11
+msgid "Block Templates"
 msgstr ""
 
 #: ../configure.zcml:19
@@ -65,9 +70,17 @@ msgstr ""
 msgid "Pages that use this template show its current blocks and cannot change them. Otherwise each page gets a copy of the blocks to edit."
 msgstr ""
 
+#: ../views/templates_controlpanel.pt:12
+msgid "Sections built once from blocks, which authors insert into pages."
+msgstr ""
+
 #: ../views/template_folder_listing.py:45
 #: ../weave.xml
 msgid "Synced"
+msgstr ""
+
+#: ../views/templates_controlpanel.pt:22
+msgid "The folder for block templates is missing. Reinstall the add-on to create it."
 msgstr ""
 
 #: ../views/no_templates.pt:3
