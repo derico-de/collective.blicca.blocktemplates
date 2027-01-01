@@ -1,0 +1,7 @@
+<p tal:define="add_url view/add_url"
+   tal:condition="add_url"
+   i18n:domain="collective.blicca.blocktemplates">
+  <a class="btn btn-primary"
+     href="${add_url}"
+     i18n:translate="">Add block template</a>
+</p>

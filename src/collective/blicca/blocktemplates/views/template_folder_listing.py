@@ -1,24 +1,29 @@
 """The standard listings of the template folder."""
 
-import os
-
-import plone.app.contenttypes.browser
 from plone.app.contenttypes.browser.folder import FolderView
 from Products.Five.browser.pagetemplatefile import ViewPageTemplateFile
+from zope.component import getMultiAdapter
 
 from collective.blicca.blocktemplates.i18n import _
 from collective.blicca.blocktemplates.templates import is_synced
 from collective.blicca.blocktemplates.templates import TEMPLATE_TYPE
 
 
-PLONE_TEMPLATES = os.path.join(
-    os.path.dirname(plone.app.contenttypes.browser.__file__), "templates"
-)
 SYNCED_FIELD = "synced"
 
 
 class TemplateFolderView(FolderView):
     """Plone's folder view, for templates although they are kept out of site search."""
+
+    add_button = ViewPageTemplateFile("add_button.pt")
+    no_templates = ViewPageTemplateFile("no_templates.pt")
+
+    @property
+    def add_url(self):
+        """The template's add form, ``None`` for users who cannot add one."""
+        factories = getMultiAdapter((self.context, self.request), name="folder_factories")
+        addable = factories.addable_types(include=[TEMPLATE_TYPE])
+        return addable[0]["action"] if addable else None
 
     def results(self, **kwargs):
         # The stock listing shows only searchable types (plone.types_not_searched).
@@ -28,11 +33,6 @@ class TemplateFolderView(FolderView):
 
 class TemplateFolderTable(TemplateFolderView):
     """Plone's tabular_view with a Synced column after the title."""
-
-    index = ViewPageTemplateFile("listing_tabular.pt", _prefix=PLONE_TEMPLATES)
-
-    def __call__(self):
-        return self.index()
 
     @property
     def tabular_fields(self):

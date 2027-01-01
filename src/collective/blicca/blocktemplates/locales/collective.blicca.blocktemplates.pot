@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-03 09:45+0000\n"
+"POT-Creation-Date: 2027-01-01 20:01+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,6 +19,14 @@ msgstr ""
 
 #: ../profiles/default/types/CompositeBlockTemplate.xml
 msgid "A set of blocks with their settings that authors insert as one composite block"
+msgstr ""
+
+#: ../views/add_button.pt:4
+msgid "Add block template"
+msgstr ""
+
+#: ../views/no_templates.pt:4
+msgid "Add the first block template"
 msgstr ""
 
 #: ../configure.zcml:19
@@ -45,27 +53,31 @@ msgstr ""
 msgid "Holds the Composite Block Templates authors insert as composite blocks"
 msgstr ""
 
-#: ../content/composite_block_template.py:17
+#: ../content/composite_block_template.py:18
 msgid "Keep pages in sync"
 msgstr ""
 
-#: ../views/template_folder_listing.py:52
+#: ../views/template_folder_listing.py:50
 msgid "No"
 msgstr ""
 
-#: ../content/composite_block_template.py:18
+#: ../content/composite_block_template.py:19
 msgid "Pages that use this template show its current blocks and cannot change them. Otherwise each page gets a copy of the blocks to edit."
 msgstr ""
 
-#: ../weave.xml:11
-#: ../views/template_folder_listing.py:47
+#: ../views/template_folder_listing.py:45
+#: ../weave.xml
 msgid "Synced"
+msgstr ""
+
+#: ../views/no_templates.pt:3
+msgid "There are no block templates yet."
 msgstr ""
 
 #: ../configure.zcml:28
 msgid "Uninstalls collective.blicca.blocktemplates"
 msgstr ""
 
-#: ../views/template_folder_listing.py:52
+#: ../views/template_folder_listing.py:50
 msgid "Yes"
 msgstr ""
