@@ -74,6 +74,13 @@ def test_it_takes_only_language_folders_for_languages(copied_locales, run_update
     assert not (copied_locales / "__pycache__" / "LC_MESSAGES").exists()
 
 
-def test_it_keeps_the_translations_of_a_template_that_cannot_be_read(run_update):
-    (rebuild,) = run_update("There was an error processing ../views/broken.pt", exit_code=1)
+@pytest.mark.parametrize(
+    "error",
+    [
+        "There was an error processing ../views/broken.pt",
+        "There was an error in parsing ../profiles/default/broken.xml",
+    ],
+)
+def test_it_keeps_the_translations_of_a_file_that_cannot_be_read(run_update, error):
+    (rebuild,) = run_update(error, exit_code=1)
     assert "rebuild-pot" in rebuild
