@@ -69,8 +69,9 @@ lists its templates in a table, like Plone's tabular view, with a **Synced**
 column and an **Add block template** button above it.
 
 The **Block Templates** control panel in Site Setup shows the same table to
-everyone who can open Site Setup. Editors without that access work in
-`/block-templates`.
+everyone who can open Site Setup. Adding a template from there leads back to the
+control panel after the editor's Save or Cancel. Editors without that access
+work in `/block-templates`.
 
 Uninstalling takes both types out of the `plone.displayed_types` and
 `plone.types_not_searched` lists and removes the control panel. The folder and

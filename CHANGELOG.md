@@ -31,6 +31,7 @@
 - Show an "Add block template" button above the templates in the template
   folder. An empty folder says so and links to the same form.
 - Add the "Block Templates" control panel, which shows the template folder's
-  table in Site Setup (upgrade step 1006).
+  table in Site Setup (upgrade step 1006). Adding a template from there leads
+  back to it.
 - Fix `locales/update.py`, which looked for the catalogs outside the package
   and synced them before it rebuilt the template.
