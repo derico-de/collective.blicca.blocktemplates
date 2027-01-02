@@ -32,3 +32,5 @@
   folder. An empty folder says so and links to the same form.
 - Add the "Block Templates" control panel, which shows the template folder's
   table in Site Setup (upgrade step 1006).
+- Fix `locales/update.py`, which looked for the catalogs outside the package
+  and synced them before it rebuilt the template.
