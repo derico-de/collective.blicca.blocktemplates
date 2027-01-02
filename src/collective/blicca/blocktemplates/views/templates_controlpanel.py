@@ -11,4 +11,6 @@ class TemplatesControlPanel(BrowserView):
         folder = self.context.get(TEMPLATE_FOLDER_ID)
         if folder is None:
             return None
-        return getMultiAdapter((folder, self.request), name="tabular_view")
+        table = getMultiAdapter((folder, self.request), name="tabular_view")
+        table.return_url = f"{self.context.absolute_url()}/@@{self.__name__}"
+        return table

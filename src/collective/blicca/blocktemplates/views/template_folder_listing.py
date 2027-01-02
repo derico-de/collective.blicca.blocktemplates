@@ -1,5 +1,7 @@
 """The standard listings of the template folder."""
 
+from urllib.parse import urlencode
+
 from plone.app.contenttypes.browser.folder import FolderView
 from Products.Five.browser.pagetemplatefile import ViewPageTemplateFile
 from zope.component import getMultiAdapter
@@ -17,13 +19,18 @@ class TemplateFolderView(FolderView):
 
     add_button = ViewPageTemplateFile("add_button.pt")
     no_templates = ViewPageTemplateFile("no_templates.pt")
+    # The page an added template leads back to; None for the template itself.
+    return_url = None
 
     @property
     def add_url(self):
         """The template's add form, ``None`` for users who cannot add one."""
         factories = getMultiAdapter((self.context, self.request), name="folder_factories")
         addable = factories.addable_types(include=[TEMPLATE_TYPE])
-        return addable[0]["action"] if addable else None
+        if not addable:
+            return None
+        url = addable[0]["action"]
+        return f"{url}?{urlencode({'next': self.return_url})}" if self.return_url else url
 
     def results(self, **kwargs):
         # The stock listing shows only searchable types (plone.types_not_searched).

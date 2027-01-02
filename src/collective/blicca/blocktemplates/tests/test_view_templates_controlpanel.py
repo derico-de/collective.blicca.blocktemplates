@@ -1,5 +1,7 @@
 """Site Setup has a control panel that shows the template folder's table."""
 
+from urllib.parse import urlencode
+
 import pytest
 from AccessControl import Unauthorized
 from plone import api
@@ -52,6 +54,11 @@ def test_without_templates_it_links_to_the_add_form_in_the_folder(render):
     html = render()
     assert "There are no block templates yet." in html
     assert html.count(ADD_URL) == 2
+
+
+def test_its_add_links_lead_back_to_it(portal, render):
+    panel_url = f"{portal.absolute_url()}/@@{CONFIGLET}"
+    assert render().count(f'{ADD_URL}?{urlencode({"next": panel_url})}"') == 2
 
 
 def test_it_shows_the_table_of_the_template_folder(portal, render):
